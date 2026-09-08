@@ -57,7 +57,7 @@ function Button({
       data-slot="button"
       data-variant={variant}
       data-size={size}
-      className={cn(buttonVariants({ variant, size, className }))}
+      className={cn(buttonVariants({ variant, size, className }), "motion-reduce:transition-none motion-reduce:active:translate-y-0")}
       {...props}
     />
   )

@@ -30,8 +30,8 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
-import { ThemeToggle } from "@/components/theme-toggle";
-import { Link } from "@/i18n/navigation";
+import { SiteHeader } from "@/components/site-header";
+import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
 import { type Locale, routing } from "@/i18n/routing";
 import { localize, portfolio } from "@/lib/portfolio";
 import { brandAssets } from "@/lib/assets";
@@ -180,81 +180,67 @@ export default async function PortfolioPage({ params }: PageProps) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{
         __html: JSON.stringify(personJsonLd).replace(/</g, "\\u003c"),
       }} />
-      <a className="skip-link" href="#main-content">{t("Navigation.skip")}</a>
-      <header className="site-header" id="top">
-        <div className="site-container header-inner">
-          <a className="brand-link" href="#top" aria-label={portfolio.profile.name[locale]}>
-            <Image src={brandAssets.wordmark} alt="" width={183} height={48} className="header-logo theme-logo-light" priority />
-            <Image src={brandAssets.wordmarkDark} alt="" width={183} height={48} className="header-logo theme-logo-dark" priority />
-          </a>
-          <nav className="main-nav" aria-label={t("Navigation.primary")}>
-            <a href="#work">{t("Navigation.work")}</a>
-            <a href="#services">{t("Navigation.services")}</a>
-            <a href="#experience">{t("Navigation.experience")}</a>
-            <a href="#about">{t("Navigation.about")}</a>
-          </nav>
-          <div className="header-actions">
-            <Button variant="ghost" className="min-h-11" asChild>
-              <Link href="/" locale={oppositeLocale} lang={oppositeLocale} aria-label={t("Navigation.switchLanguageLabel")}>
-                <LanguagesIcon data-icon="inline-start" aria-hidden="true" />
-                {t("Navigation.switchLanguage")}
-              </Link>
-            </Button>
-            <ThemeToggle />
-            <Button className="header-contact min-h-11 px-5" asChild>
-              <a href="#contact">{t("Navigation.contact")}</a>
-            </Button>
-          </div>
-        </div>
-      </header>
+      <Button asChild className="fixed start-4 top-2 z-50 h-auto min-h-11 -translate-y-24 px-4 py-3 focus:translate-y-0">
+        <a href="#main-content">{t("Navigation.skip")}</a>
+      </Button>
+      <SiteHeader name={portfolio.profile.name[locale]} />
 
       <main id="main-content" tabIndex={-1}>
-        <section className="hero-section" aria-labelledby="hero-title">
-          <div className="site-container hero-grid">
-            <div className="hero-copy">
-              <p className="eyebrow">{t("Hero.eyebrow")}</p>
-              <p className="hero-intro">{t("Hero.intro", { name: portfolio.profile.name[locale] })}</p>
-              <h1 id="hero-title">
+        <section aria-labelledby="hero-title" className="relative isolate overflow-hidden">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 rtl:-scale-x-100">
+            <Image src={brandAssets.heroBackgroundLight} alt="" fill sizes="100vw" className="object-cover object-left dark:hidden rtl:object-right lg:object-center" />
+            <Image src={brandAssets.heroBackgroundDark} alt="" fill sizes="100vw" className="hidden object-cover object-left dark:block rtl:object-right lg:object-center" />
+            <div className="absolute inset-0 bg-background/40 dark:hidden" />
+          </div>
+          <div className="relative mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] lg:gap-16 lg:py-16">
+            <div className="flex min-w-0 flex-col items-start gap-5">
+              <p className="text-sm font-medium text-brand">{t("Hero.eyebrow")}</p>
+              <p className="text-base font-medium">{t("Hero.intro", { name: portfolio.profile.name[locale] })}</p>
+              <h1 id="hero-title" className="max-w-[24ch] text-3xl leading-snug font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.5rem] rtl:leading-relaxed rtl:tracking-normal">
                 <span className="sr-only">{portfolio.profile.name[locale]} — </span>
                 {portfolio.profile.headline[locale]}
               </h1>
-              <p className="hero-description">{portfolio.profile.description[locale]}</p>
-              <div className="hero-actions">
-                <Button size="lg" className="min-h-12 px-6" asChild>
+              <p className="max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:leading-8">{portfolio.profile.description[locale]}</p>
+              <div className="flex flex-wrap gap-3">
+                <Button size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
                   <a href="#work">{t("Hero.viewWork")}<ArrowDownIcon data-icon="inline-end" aria-hidden="true" /></a>
                 </Button>
-                <Button variant="outline" size="lg" className="min-h-12 px-6" asChild>
+                <Button variant="outline" size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
                   <a href="#contact">{t("Hero.contact")}<MailIcon data-icon="inline-end" aria-hidden="true" /></a>
                 </Button>
               </div>
-              <p className="availability"><CheckCircle2Icon aria-hidden="true" />{portfolio.profile.availability[locale]}</p>
+              <p className="flex items-start gap-2 text-sm leading-relaxed text-muted-foreground rtl:leading-loose"><CheckCircle2Icon className="mt-1 size-4 shrink-0 text-brand" aria-hidden="true" />{portfolio.profile.availability[locale]}</p>
             </div>
-            <figure className="hero-figure">
-              <div className="portrait-surface">
-                <Image src={brandAssets.portrait} alt={t("Hero.portraitAlt")} width={512} height={512} className="portrait-image" priority />
+            <figure className="grid w-full max-w-sm grid-cols-[6rem_minmax(0,1fr)] items-center gap-3 justify-self-start lg:flex lg:max-w-xs lg:flex-col lg:items-stretch lg:justify-self-end">
+              <div className="relative isolate overflow-hidden rounded-xl rounded-ss-3xl bg-portrait p-2 lg:rounded-ss-[4rem] lg:p-5">
+                <Image src={brandAssets.pattern} alt="" aria-hidden="true" fill className="pointer-events-none object-cover" />
+                <Image src={brandAssets.portrait} alt={t("Hero.portraitAlt")} width={512} height={512} className="relative h-auto w-full object-contain" priority />
               </div>
-              <figcaption><span>{portfolio.profile.name[locale]}</span><span>{t("Hero.caption")}</span></figcaption>
+              <figcaption className="flex min-w-0 flex-col gap-1">
+                <span className="text-base leading-relaxed font-semibold rtl:leading-loose">{portfolio.profile.name[locale]}</span>
+                <span className="text-base leading-7 text-pretty text-muted-foreground rtl:leading-8">{t("Hero.caption")}</span>
+              </figcaption>
             </figure>
           </div>
-          <div className="site-container">
+          <div className="relative mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10">
             <Separator />
-            <ul className="trust-row" aria-label={t("Trust.label")}>
-              <li><LanguagesIcon aria-hidden="true" />{t("Trust.bilingual")}</li>
-              <li><SmartphoneIcon aria-hidden="true" />{t("Trust.responsive")}</li>
-              <li><CheckCircle2Icon aria-hidden="true" />{t("Trust.complete")}</li>
+            <ul className="grid gap-4 py-5 text-sm text-muted-foreground sm:grid-cols-3" aria-label={t("Trust.label")}>
+              <li className="flex items-center gap-2"><LanguagesIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />{t("Trust.bilingual")}</li>
+              <li className="flex items-center gap-2"><SmartphoneIcon className="size-4 shrink-0 text-brand" aria-hidden="true" />{t("Trust.responsive")}</li>
+              <li className="flex items-center gap-2"><CheckCircle2Icon className="size-4 shrink-0 text-brand" aria-hidden="true" />{t("Trust.complete")}</li>
             </ul>
           </div>
         </section>
 
-        <section id="work" className="section-block" aria-labelledby="work-title">
-          <div className="site-container">
+        <section id="work" tabIndex={-1} className="py-12 lg:py-16" aria-labelledby="work-title">
+          <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10">
             <SectionHeading eyebrow={t("Work.eyebrow")} title={t("Work.title")} description={t("Work.description")} id="work-title" />
-            <div className="project-grid">
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
               {projects.map((project, index) => (
                 <article key={project.name} aria-labelledby={`project-${index}`} className="min-w-0">
                   <Card className="h-full gap-6 pt-0">
-                    <div className="project-image-wrap">
-                      <Image src={project.img} alt={t("Work.preview", { name: project.name })} fill sizes="(max-width: 767px) calc(100vw - 40px), (max-width: 1279px) 46vw, 550px" className="project-image" />
+                    <div className="relative aspect-video overflow-hidden bg-muted">
+                      <Image src={project.img} alt={t("Work.preview", { name: project.name })} fill sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc((100vw - 72px) / 2), (max-width: 1439px) calc((100vw - 104px) / 2), 668px" className="object-cover object-top" />
                     </div>
                     <CardHeader className="gap-3 px-6">
                       <div><Badge variant="secondary">{localize(project.category!, locale)}</Badge></div>
@@ -286,7 +272,7 @@ export default async function PortfolioPage({ params }: PageProps) {
                 </article>
               ))}
             </div>
-            <div className="section-end">
+            <div className="mt-6 flex justify-center">
               <Button variant="ghost" className="min-h-11" asChild>
                 <a href={portfolio.github} target="_blank" rel="noopener noreferrer">
                   <CodeXmlIcon data-icon="inline-start" aria-hidden="true" />{t("Work.more")}
@@ -296,69 +282,74 @@ export default async function PortfolioPage({ params }: PageProps) {
           </div>
         </section>
 
-        <section id="services" className="section-block section-muted" aria-labelledby="services-title">
-          <div className="site-container">
+        <section id="services" tabIndex={-1} className="py-12 lg:py-16 bg-surface" aria-labelledby="services-title">
+          <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10">
             <SectionHeading eyebrow={t("Services.eyebrow")} title={t("Services.title")} description={t("Services.description")} id="services-title" />
-            <div className="service-grid">
+            <div className="mt-8 grid gap-5 lg:grid-cols-3">
               {services.map(({ id, icon: Icon }) => (
-                <Card key={id} className="gap-5 py-7">
-                  <CardHeader className="gap-5 px-7">
-                    <span className="service-icon"><Icon aria-hidden="true" /></span>
+                <Card key={id} className="gap-4 py-6">
+                  <CardHeader className="gap-4 px-6">
+                    <div><Badge variant="secondary"><Icon aria-hidden="true" /></Badge></div>
                     <CardTitle><h3>{t(`Services.items.${id}.title`)}</h3></CardTitle>
                   </CardHeader>
-                  <CardContent className="px-7">
-                    <p className="body-copy">{t(`Services.items.${id}.description`)}</p>
+                  <CardContent className="px-6">
+                    <p className="max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:leading-8">{t(`Services.items.${id}.description`)}</p>
                   </CardContent>
                 </Card>
               ))}
             </div>
-            <p className="service-note">{t("Services.note")}</p>
+            <p className="mt-6 max-w-prose text-sm leading-7 text-muted-foreground rtl:leading-8">{t("Services.note")}</p>
           </div>
         </section>
 
-        <section className="section-block" aria-labelledby="process-title">
-          <div className="site-container">
+        <section className="py-12 lg:py-16" aria-labelledby="process-title">
+          <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10">
             <SectionHeading eyebrow={t("Process.eyebrow")} title={t("Process.title")} description={t("Process.description")} id="process-title" />
-            <ol className="process-grid">
+            <ItemGroup role="list" className="mt-8 grid gap-5 lg:grid-cols-3">
               {steps.map((step, index) => (
-                <li key={step}>
-                  <span className="step-number" aria-hidden="true">{format.number(index + 1, { minimumIntegerDigits: 2 })}</span>
-                  <h3>{t(`Process.items.${step}.title`)}</h3>
-                  <p className="body-copy">{t(`Process.items.${step}.description`)}</p>
-                </li>
+                <Item key={step} variant="outline" role="listitem" className="items-start p-5">
+                  <ItemMedia>
+                    <Badge variant="secondary">{format.number(index + 1, { minimumIntegerDigits: 2 })}</Badge>
+                  </ItemMedia>
+                  <ItemContent className="gap-2">
+                    <ItemTitle><h3>{t(`Process.items.${step}.title`)}</h3></ItemTitle>
+                    <ItemDescription>{t(`Process.items.${step}.description`)}</ItemDescription>
+                  </ItemContent>
+                </Item>
               ))}
-            </ol>
+            </ItemGroup>
           </div>
         </section>
 
-        <section id="experience" className="section-block section-muted" aria-labelledby="experience-title">
-          <div className="site-container split-section">
+        <section id="experience" tabIndex={-1} className="py-12 lg:py-16 bg-surface" aria-labelledby="experience-title">
+          <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 grid gap-8 lg:grid-cols-[minmax(0,.8fr)_minmax(0,1.2fr)] lg:gap-16">
             <SectionHeading eyebrow={t("Experience.eyebrow")} title={t("Experience.title")} description={t("Experience.description")} id="experience-title" />
-            <div className="timeline-list">
-              {portfolio.experience.map((experience, index) => (
-                <article key={experience.period.start} className="timeline-item">
-                  <div className="organization-mark">
-                    <Image src={experience.img} alt="" width={56} height={56} className="organization-logo" />
-                  </div>
-                  <div className="timeline-content">
-                    <p className="timeline-period">{formatPeriod(experience.period.start, experience.period.end)}</p>
-                    <h3>{localize(experience.role, locale)}</h3>
-                    <p className="timeline-meta">
-                      {experience.company && <><bdi>{localize(experience.company, locale)}</bdi><span aria-hidden="true"> · </span></>}
-                      {localize(experience.type, locale)}
-                    </p>
-                    <p className="body-copy">{localize(experience.description, locale)}</p>
-                  </div>
-                  {index < portfolio.experience.length - 1 && <Separator className="col-span-2 my-6" />}
-                </article>
+            <ItemGroup className="gap-6">
+              {portfolio.experience.map((experience) => (
+                <Item key={experience.period.start} role="listitem" asChild className="items-start gap-4 p-0">
+                  <article>
+                    <ItemMedia variant="logo">
+                      <Image src={experience.img} alt="" width={56} height={56} />
+                    </ItemMedia>
+                    <ItemContent className="gap-2">
+                      <p className="text-sm text-muted-foreground">{formatPeriod(experience.period.start, experience.period.end)}</p>
+                      <ItemTitle><h3>{localize(experience.role, locale)}</h3></ItemTitle>
+                      <p className="text-sm text-brand">
+                        {experience.company && <><bdi>{localize(experience.company, locale)}</bdi><span aria-hidden="true"> · </span></>}
+                        {localize(experience.type, locale)}
+                      </p>
+                      <ItemDescription>{localize(experience.description, locale)}</ItemDescription>
+                    </ItemContent>
+                  </article>
+                </Item>
               ))}
-            </div>
+            </ItemGroup>
           </div>
         </section>
 
-        <section id="about" className="section-block" aria-labelledby="about-title">
-          <div className="site-container">
-            <div className="about-grid">
+        <section id="about" tabIndex={-1} className="py-12 lg:py-16" aria-labelledby="about-title">
+          <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10">
+            <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
               <div>
                 <SectionHeading eyebrow={t("About.eyebrow")} title={t("About.title")} description={portfolio.profile.bio[locale]} id="about-title" />
                 <Button variant="outline" className="mt-6 min-h-11 px-5" asChild>
@@ -367,47 +358,57 @@ export default async function PortfolioPage({ params }: PageProps) {
                   </a>
                 </Button>
               </div>
-              <div className="education-list">
-                <h3 className="subheading">{t("Education.title")}</h3>
-                {portfolio.education.map((education) => (
-                  <article key={education.institution.en} className="education-item">
-                    <Image src={education.img} alt="" width={48} height={48} className="education-logo" />
-                    <div>
-                      <h4>{localize(education.institution, locale)}</h4>
-                      <p>{localize(education.degree, locale)} · {localize(education.field, locale)}</p>
-                      {education.school && <p>{localize(education.school, locale)}</p>}
-                      <p className="education-period">
-                        {formatMonth(education.period.start)} — {t("Education.expected")}: {formatMonth(education.period.end)}
-                      </p>
-                    </div>
-                  </article>
-                ))}
-              </div>
+              <Card>
+                <CardHeader>
+                  <CardTitle><h3>{t("Education.title")}</h3></CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <ItemGroup>
+                    {portfolio.education.map((education) => (
+                      <Item key={education.institution.en} role="listitem" asChild className="items-start gap-3 p-0">
+                        <article>
+                          <ItemMedia variant="logo">
+                            <Image src={education.img} alt="" width={48} height={48} />
+                          </ItemMedia>
+                          <ItemContent className="gap-2">
+                            <ItemTitle><h4>{localize(education.institution, locale)}</h4></ItemTitle>
+                            <ItemDescription>{localize(education.degree, locale)} · {localize(education.field, locale)}</ItemDescription>
+                            {education.school && <p className="text-sm text-muted-foreground">{localize(education.school, locale)}</p>}
+                            <p className="text-sm leading-relaxed text-muted-foreground rtl:leading-loose">
+                              {formatMonth(education.period.start)} — {t("Education.expected")}: {formatMonth(education.period.end)}
+                            </p>
+                          </ItemContent>
+                        </article>
+                      </Item>
+                    ))}
+                  </ItemGroup>
+                </CardContent>
+              </Card>
             </div>
             <Separator className="my-10" />
-            <div className="technology-row">
-              <div><h3 className="subheading">{t("About.technologyTitle")}</h3><p className="body-copy">{t("About.technologyDescription")}</p></div>
-              <ul className="badge-row" aria-label={t("Work.builtWith")}>
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+              <div><h3 className="text-base font-semibold">{t("About.technologyTitle")}</h3><p className="max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:leading-8">{t("About.technologyDescription")}</p></div>
+              <ul className="flex max-w-xl flex-wrap gap-2" aria-label={t("Work.builtWith")}>
                 {portfolio.coreTechnologies.map((technology) => <li key={technology}><Badge variant="secondary"><bdi>{technology}</bdi></Badge></li>)}
               </ul>
             </div>
           </div>
         </section>
 
-        <section id="contact" className="contact-section" aria-labelledby="contact-title">
-          <div className="site-container contact-inner">
-            <div>
-              <p className="eyebrow">{t("Contact.eyebrow")}</p>
-              <h2 id="contact-title">{t("Contact.title")}</h2>
-              <p className="body-copy">{t("Contact.description")}</p>
+        <section id="contact" tabIndex={-1} className="bg-surface py-12 lg:py-16" aria-labelledby="contact-title">
+          <div className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 grid items-center gap-8 lg:grid-cols-2 lg:gap-16">
+            <div className="flex flex-col items-start gap-3">
+              <p className="text-sm font-medium text-brand">{t("Contact.eyebrow")}</p>
+              <h2 id="contact-title" className="text-2xl leading-snug font-semibold tracking-tight text-balance md:text-[1.75rem] rtl:leading-relaxed rtl:tracking-normal">{t("Contact.title")}</h2>
+              <p className="max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:leading-8">{t("Contact.description")}</p>
             </div>
-            <div className="contact-details">
-              <Button size="lg" className="min-h-12 px-6" asChild>
+            <div className="flex min-w-0 flex-col items-start gap-3">
+              <Button size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
                 <a href={`mailto:${portfolio.email}`}><MailIcon data-icon="inline-start" aria-hidden="true" />{t("Contact.email")}</a>
               </Button>
-              <a className="email-link" dir="ltr" href={`mailto:${portfolio.email}`}>{portfolio.email}</a>
-              <p className="contact-note">{t("Contact.note")}</p>
-              <div className="contact-actions">
+              <Button variant="link" className="h-auto min-h-11 max-w-full justify-start px-0 whitespace-normal [overflow-wrap:anywhere]" asChild><a dir="ltr" href={`mailto:${portfolio.email}`}>{portfolio.email}</a></Button>
+              <p className="max-w-prose text-sm leading-relaxed text-muted-foreground rtl:leading-loose">{t("Contact.note")}</p>
+              <div className="flex flex-wrap gap-1">
                 <Button variant="ghost" className="min-h-11" asChild><a href={portfolio.linkedin} target="_blank" rel="noopener noreferrer">{t("Contact.linkedin")}</a></Button>
                 <Button variant="ghost" className="min-h-11" asChild><a href={portfolio.telegram} target="_blank" rel="noopener noreferrer"><SendIcon data-icon="inline-start" aria-hidden="true" />{t("Contact.telegram")}</a></Button>
                 <Button variant="ghost" className="min-h-11" asChild><a href={portfolio.github} target="_blank" rel="noopener noreferrer">{t("Contact.github")}</a></Button>
@@ -417,7 +418,7 @@ export default async function PortfolioPage({ params }: PageProps) {
         </section>
       </main>
 
-      <footer className="site-container footer-inner">
+      <footer className="mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10 flex flex-col items-start justify-between gap-3 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center">
         <p>© {new Date().getFullYear()} {portfolio.profile.name[locale]}. {t("Footer.rights")}</p>
         <Button variant="ghost" className="min-h-11" asChild>
           <a href="#top">{t("Footer.backToTop")}<ArrowUpIcon data-icon="inline-end" aria-hidden="true" /></a>
@@ -431,10 +432,10 @@ function SectionHeading({ eyebrow, title, description, id }: {
   eyebrow: string; title: string; description?: string; id: string;
 }) {
   return (
-    <div className="section-heading">
-      <p className="eyebrow">{eyebrow}</p>
-      <h2 id={id}>{title}</h2>
-      {description && <p className="body-copy">{description}</p>}
+    <div className="flex max-w-prose flex-col items-start gap-3">
+      <p className="text-sm font-medium text-brand">{eyebrow}</p>
+      <h2 id={id} className="text-2xl leading-snug font-semibold tracking-tight text-balance md:text-[1.75rem] rtl:leading-relaxed rtl:tracking-normal">{title}</h2>
+      {description && <p className="max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:leading-8">{description}</p>}
     </div>
   );
 }

@@ -9,7 +9,10 @@
     "switchLanguageLabel": "View this portfolio in Arabic",
     "services": "Services",
     "primary": "Main navigation",
-    "skip": "Skip to content"
+    "skip": "Skip to content",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menuDescription": "Explore my work, services, and experience, or get in touch."
   },
   "Theme": {
     "toggle": "Change color theme",

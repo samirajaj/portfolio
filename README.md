@@ -31,7 +31,8 @@ pnpm build
 - src/app/[locale]/: shared page and layout for both languages.
 - src/components/ui/: shadcn/ui primitives.
 - src/lib/assets.ts: runtime brand-image paths.
-- src/app/globals.css: theme tokens, responsive styles, and the brand pattern path.
+- src/app/globals.css: theme tokens, font imports, and essential base defaults.
+- src/components/site-header.tsx: portrait badge and localized name, aligned with the navigation controls.
 
 Project images stay in the content library even when their projects are not
 featured on the home page. Update the image path in data.json when renaming one.
@@ -41,6 +42,7 @@ featured on the home page. Update the image path in data.json when renaming one.
 ```text
 public/
   brand/
+    backgrounds/     # Light/dark hero backgrounds
     logos/           # Light/dark wordmarks and the portrait
     icons/           # 192px and 512px web-app icons
     social/          # Open Graph image and profile avatar
@@ -63,6 +65,8 @@ design/
 ```
 
 Keep only runtime images in public. Use lowercase, hyphenated filenames.
+The hero uses the original portrait and pattern; the header pairs the 44px
+portrait badge with a 16px name from data.json in the active language.
 Next.js serves public/brand/... at /brand/... and public/images/... at /images/....
 App icons use Next.js file-based metadata; do not duplicate their link tags in
 the locale layout. See the [Next.js icon conventions](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons).
