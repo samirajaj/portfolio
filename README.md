@@ -1,36 +1,78 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Samir Ajaj — Portfolio
 
-## Getting Started
+A bilingual portfolio for clients and hiring teams, built with Next.js App Router,
+TypeScript, next-intl, shadcn/ui, and next-themes.
 
-First, run the development server:
+## Development
+
+Use pnpm:
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open /en for English or /ar for Arabic. Arabic uses a right-to-left layout.
+The theme follows the visitor's system preference until they choose light or dark.
+Inter and Noto Sans Arabic are self-hosted through Fontsource.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+pnpm typecheck
+pnpm lint
+pnpm build
+```
 
-## Learn More
+## Content and source files
 
-To learn more about Next.js, take a look at the following resources:
+- data.json: profile, SEO copy, projects, experience, and education.
+- messages/en.json and messages/ar.json: localized section and interface copy.
+- src/app/[locale]/: shared page and layout for both languages.
+- src/components/ui/: shadcn/ui primitives.
+- src/lib/assets.ts: runtime brand-image paths.
+- src/app/globals.css: theme tokens, responsive styles, and the brand pattern path.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Project images stay in the content library even when their projects are not
+featured on the home page. Update the image path in data.json when renaming one.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Asset structure
 
-## Deploy on Vercel
+```text
+public/
+  brand/
+    logos/           # Light/dark wordmarks and the portrait
+    icons/           # 192px and 512px web-app icons
+    social/          # Open Graph image and profile avatar
+    pattern.svg      # Decorative brand pattern
+  images/
+    projects/        # Screenshots referenced by data.json
+    education/       # University logos
+    experience/      # Company and freelance logos
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+src/app/
+  favicon.ico        # Branded browser favicon
+  icon.svg           # Branded scalable icon
+  apple-icon.png     # Branded Apple touch icon
+  manifest.ts        # Web-app manifest
+  robots.ts          # Crawler rules
+  sitemap.ts         # English/Arabic sitemap
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+design/
+  brand/             # Original artwork and alternate exports; not publicly served
+```
+
+Keep only runtime images in public. Use lowercase, hyphenated filenames.
+Next.js serves public/brand/... at /brand/... and public/images/... at /images/....
+App icons use Next.js file-based metadata; do not duplicate their link tags in
+the locale layout. See the [Next.js icon conventions](https://nextjs.org/docs/app/api-reference/file-conventions/metadata/app-icons).
+
+## SEO and deployment
+
+Both locale pages are statically generated with localized titles, descriptions,
+canonical links, language alternates, social previews, and profile structured data.
+The app also generates /robots.txt, /sitemap.xml, and /manifest.webmanifest.
+
+The configured public domain is https://www.samirajaj.me. If the deployment domain
+changes, update the URLs in the locale page/layout, sitemap, and robots files.
+Run pnpm build and pnpm start for a local production preview.

@@ -1,0 +1,412 @@
+{
+  "github": "https://github.com/samirajaj",
+  "linkedin": "https://www.linkedin.com/in/sameerajaj/",
+  "email": "samirajaj.official@gmail.com",
+  "telegram": "https://t.me/ajajsamir",
+  "profile": {
+    "name": {
+      "en": "Samir Ajaj",
+      "ar": "سمير عجاج"
+    },
+    "role": {
+      "en": "Full-Stack Web Developer",
+      "ar": "مطور تطبيقات ويب متكاملة"
+    },
+    "headline": {
+      "en": "Websites that make your next step simpler.",
+      "ar": "مواقع واضحة، بتسهّل شغلك."
+    },
+    "description": {
+      "en": "I help businesses turn ideas into easy-to-use websites, online stores, and platforms — with care for the people using them.",
+      "ar": "بساعد أصحاب المشاريع والشركات يحوّلوا أفكارهم لمواقع ومتاجر ومنصات سهلة الاستخدام، مع اهتمام بالناس اللي رح تستخدمها."
+    },
+    "location": {
+      "en": "Damascus, Syria",
+      "ar": "دمشق، سوريا"
+    },
+    "availability": {
+      "en": "Open to projects & career opportunities",
+      "ar": "متاح للمشاريع وفرص العمل"
+    },
+    "bio": {
+      "en": "I’m Samir, a web developer based in Damascus. I work on both the parts of a website people see and the systems behind them. I value clear communication, thoughtful details, and making the whole experience easy to use.",
+      "ar": "أنا سمير، مطوّر ويب من دمشق. بشتغل على شكل الموقع وتجربة استخدامه، وعلى الأنظمة اللي بتشغّله. بهتم بالتواصل الواضح والتفاصيل، وبحب تكون النتيجة بسيطة ومفيدة لكل شخص بيستخدمها."
+    }
+  },
+  "seo": {
+    "en": {
+      "title": "Samir Ajaj | Web Developer in Damascus — Websites & Online Stores",
+      "description": "Samir Ajaj, a full-stack web developer in Damascus, Syria. Explore websites, online stores and business platforms in Arabic and English, work experience and contact details."
+    },
+    "ar": {
+      "title": "سمير عجاج | مطوّر ويب في دمشق — مواقع ومتاجر إلكترونية",
+      "description": "سمير عجاج، مطوّر ويب متكامل من دمشق، سوريا. تعرّف على أعمالي في تطوير المواقع والمتاجر الإلكترونية ومنصات الأعمال بالعربية والإنجليزية، وخبراتي وطرق التواصل معي."
+    }
+  },
+  "socials": {
+    "github": "https://github.com/samirajaj",
+    "linkedin": "https://www.linkedin.com/in/sameerajaj/",
+    "email": "samirajaj.official@gmail.com",
+    "telegram": "https://t.me/ajajsamir"
+  },
+  "coreTechnologies": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "ASP.NET Core",
+    "C#"
+  ],
+  "education": [
+    {
+      "institution": {
+        "en": "Damascus University",
+        "ar": "جامعة دمشق"
+      },
+      "school": {
+        "en": "Technical Computer Institute",
+        "ar": "المعهد التقاني للحاسوب"
+      },
+      "degree": {
+        "en": "Technical Diploma",
+        "ar": "دبلوم تقاني"
+      },
+      "field": {
+        "en": "Software Engineering",
+        "ar": "هندسة البرمجيات"
+      },
+      "period": {
+        "start": "2023-10",
+        "end": "2027-02"
+      },
+      "img": "/images/education/damascus-university.jpg"
+    },
+    {
+      "institution": {
+        "en": "Syrian Virtual University",
+        "ar": "الجامعة الافتراضية السورية"
+      },
+      "degree": {
+        "en": "Bachelor's Degree",
+        "ar": "إجازة جامعية"
+      },
+      "field": {
+        "en": "Information Technology Engineering",
+        "ar": "الهندسة المعلوماتية"
+      },
+      "period": {
+        "start": "2023-10",
+        "end": "2029-10"
+      },
+      "img": "/images/education/syrian-virtual-university.png"
+    }
+  ],
+  "experience": [
+    {
+      "company": {
+        "en": "DIGIT Innovation Hub",
+        "ar": "DIGIT Innovation Hub"
+      },
+      "role": {
+        "en": "Next.js Developer",
+        "ar": "مطور Next.js"
+      },
+      "type": {
+        "en": "Internship",
+        "ar": "تدريب"
+      },
+      "location": {
+        "en": "Damascus, Syria",
+        "ar": "دمشق، سوريا"
+      },
+      "workMode": {
+        "en": "Hybrid",
+        "ar": "هجين"
+      },
+      "description": {
+        "en": "Building the product’s web interface from the ground up as part of the core team, with a focus on a consistent, dependable experience.",
+        "ar": "ببني واجهة الموقع من البداية ضمن فريق المنتج، وبشتغل مع الفريق لتكون تجربة الاستخدام واضحة ومتناسقة."
+      },
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
+      "period": {
+        "start": "2026-07",
+        "end": null
+      },
+      "img": "/images/experience/digit.jpg"
+    },
+    {
+      "role": {
+        "en": "Full-Stack Developer",
+        "ar": "مطور تطبيقات متكاملة"
+      },
+      "type": {
+        "en": "Freelance",
+        "ar": "عمل حر"
+      },
+      "location": {
+        "en": "Remote",
+        "ar": "عن بُعد"
+      },
+      "description": {
+        "en": "Working with clients on practical web applications, from discussing the initial idea to building a product ready to use.",
+        "ar": "بشتغل مع العملاء على تطبيقات ويب عملية، من مناقشة الفكرة لحدّ تجهيز منتج سهل الاستخدام."
+      },
+      "period": {
+        "start": "2024-01",
+        "end": null
+      },
+      "img": "/images/experience/freelance.png"
+    }
+  ],
+  "project": [
+    {
+      "name": "AutoNest",
+      "description": {
+        "en": "A vehicle marketplace for buying and renting cars. Customers can browse vehicles, save favorites, and send purchase or rental requests, while companies manage their vehicles and requests through dedicated dashboards.",
+        "ar": "منصة لبيع وتأجير السيارات، تتيح للعملاء تصفح المركبات وحفظ المفضلة وإرسال طلبات الشراء أو التأجير، مع لوحات مخصصة للشركات لإدارة مركباتها وطلباتها."
+      },
+      "stack": {
+        "languages": [
+          "C#",
+          "TypeScript"
+        ],
+        "frameworks": [
+          "ASP.NET Core Web API",
+          "React 19",
+          "Vite"
+        ],
+        "packages": [
+          "Entity Framework Core",
+          "ASP.NET Core Identity",
+          "TanStack Query",
+          "React Router",
+          "JWT",
+          "Hangfire",
+          "MailKit",
+          "Recharts"
+        ],
+        "database": "SQL Server"
+      },
+      "img": "/images/projects/autonest.png",
+      "source": "https://github.com/samirajaj/autonest",
+      "live": "https://autonest-website.vercel.app",
+      "featured": false
+    },
+    {
+      "name": "AutoNest (Next.js)",
+      "description": {
+        "en": "A full-stack marketplace for selling and renting vehicles. It supports English and Arabic and provides dedicated workflows for customers, dealers, and administrators.",
+        "ar": "منصة متكاملة لبيع وتأجير المركبات تدعم اللغتين العربية والإنجليزية، وتوفر أنظمة مخصصة للعملاء والتجار والإدارة."
+      },
+      "stack": {
+        "languages": [
+          "TypeScript"
+        ],
+        "frameworks": [
+          "Next.js 16",
+          "React 19",
+          "Tailwind CSS 4"
+        ],
+        "packages": [
+          "Better Auth",
+          "Mongoose",
+          "Cloudinary",
+          "next-intl",
+          "React Hook Form",
+          "Zod",
+          "Zustand",
+          "Recharts",
+          "Resend",
+          "shadcn/ui"
+        ],
+        "database": "MongoDB"
+      },
+      "img": "/images/projects/autonest-next.png",
+      "source": "https://github.com/samirajaj/autonest-next.js",
+      "live": "https://autonest-next-js.vercel.app",
+      "featured": true,
+      "category": {
+        "en": "Vehicle marketplace",
+        "ar": "منصة للسيارات"
+      },
+      "summary": {
+        "en": "Find a car to buy or rent, in Arabic or English. Customers browse vehicles while dealers manage their listings and requests in one place.",
+        "ar": "منصة بالعربية والإنجليزية لبيع السيارات وتأجيرها. بتساعد الزبائن يلاقوا السيارة المناسبة، والتجّار يديروا عروضهم وطلباتهم من مكان واحد."
+      }
+    },
+    {
+      "name": "E-Commerce",
+      "description": {
+        "en": "An e-commerce marketplace where customers can discover and order products while sellers manage their stores, products, inventory, and orders. It supports English and Arabic and includes an administration system.",
+        "ar": "منصة تجارة إلكترونية تتيح للعملاء تصفح المنتجات وطلبها، بينما يستطيع البائعون إدارة متاجرهم ومنتجاتهم ومخزونهم وطلباتهم. تدعم العربية والإنجليزية وتتضمن نظاماً للإدارة."
+      },
+      "stack": {
+        "languages": [
+          "TypeScript"
+        ],
+        "frameworks": [
+          "Next.js 16",
+          "React 19",
+          "Tailwind CSS 4"
+        ],
+        "packages": [
+          "Better Auth",
+          "MongoDB",
+          "Cloudinary",
+          "next-intl",
+          "React Hook Form",
+          "Zod",
+          "Zustand",
+          "Recharts",
+          "shadcn/ui",
+          "Argon2"
+        ],
+        "database": "MongoDB"
+      },
+      "img": "/images/projects/ecommerce.png",
+      "source": "https://github.com/samirajaj/e-commerce",
+      "live": "https://e-commerce-gamma-two-96.vercel.app/",
+      "featured": true,
+      "category": {
+        "en": "Multi-seller marketplace",
+        "ar": "سوق إلكتروني"
+      },
+      "summary": {
+        "en": "A marketplace that connects shoppers with sellers. Customers explore and order products, while store owners manage stock and orders.",
+        "ar": "سوق بيجمع المشترين والبائعين. الزبون بيتصفّح المنتجات وبيطلبها بسهولة، وصاحب المتجر بيتابع المنتجات والمخزون والطلبات."
+      }
+    },
+    {
+      "name": "Velora",
+      "description": {
+        "en": "A fashion e-commerce website for browsing and purchasing clothing and products, with shopping cart, wishlist, checkout, customer accounts, order management, and an administration dashboard.",
+        "ar": "متجر إلكتروني للأزياء يتيح تصفح وشراء المنتجات، مع سلة تسوق ومفضلة وإتمام الطلبات وحسابات للعملاء وإدارة الطلبات ولوحة تحكم للإدارة."
+      },
+      "stack": {
+        "languages": [
+          "C#",
+          "JavaScript",
+          "HTML",
+          "CSS"
+        ],
+        "frameworks": [
+          "ASP.NET Core MVC",
+          ".NET 10"
+        ],
+        "packages": [
+          "Entity Framework Core",
+          "ASP.NET Core Identity",
+          "CloudinaryDotNet",
+          "OpenTelemetry"
+        ],
+        "database": "SQL Server"
+      },
+      "img": "/images/projects/velora.png",
+      "source": "https://github.com/samirajaj/velora",
+      "live": "https://velora-website.runasp.net",
+      "featured": true,
+      "category": {
+        "en": "Fashion store",
+        "ar": "متجر أزياء"
+      },
+      "summary": {
+        "en": "An online fashion store with product browsing, wishlists, a shopping cart, and order management for customers and the store team.",
+        "ar": "متجر أزياء لتصفّح المنتجات وحفظ المفضّلة وإتمام الطلبات، مع أدوات لمتابعة الطلبات عند الزبائن وفريق المتجر."
+      }
+    },
+    {
+      "name": "Hubtopus",
+      "description": {
+        "en": "A GitHub developer explorer that turns public GitHub data into clear developer profiles. It shows repositories, activity, contributions, languages, project insights, and side-by-side developer comparisons.",
+        "ar": "أداة لاستكشاف مطوري GitHub وتحويل بياناتهم العامة إلى ملفات تعريف واضحة تعرض المستودعات والنشاط والمساهمات واللغات وتحليلات المشاريع ومقارنة المطورين."
+      },
+      "stack": {
+        "languages": [
+          "TypeScript"
+        ],
+        "frameworks": [
+          "Next.js 16",
+          "React 19",
+          "Tailwind CSS 4"
+        ],
+        "packages": [
+          "shadcn/ui",
+          "Radix UI",
+          "Zod",
+          "Lucide React",
+          "next-themes"
+        ],
+        "services": [
+          "GitHub REST API"
+        ]
+      },
+      "img": "/images/projects/hubtopus.png",
+      "source": "https://github.com/samirajaj/hubtopus",
+      "live": "https://hubtopus.vercel.app",
+      "featured": true,
+      "category": {
+        "en": "Developer profile explorer",
+        "ar": "أداة لاستكشاف المطوّرين"
+      },
+      "summary": {
+        "en": "A clearer way to explore developers’ public work on GitHub. View projects and activity, and compare profiles side by side.",
+        "ar": "أداة بتعرض أعمال المطوّرين العامة على GitHub بشكل أوضح. بتقدر تستكشف المشاريع والنشاط وتقارن بين الملفات بسهولة."
+      }
+    },
+    {
+      "name": "Portfolio",
+      "description": {
+        "en": "My personal portfolio for presenting my software projects, technical skills, education, and experience. The website supports English and Arabic.",
+        "ar": "موقعي الشخصي لعرض مشاريعي البرمجية ومهاراتي التقنية ودراستي وخبراتي، مع دعم اللغتين العربية والإنجليزية."
+      },
+      "stack": {
+        "languages": [
+          "TypeScript"
+        ],
+        "frameworks": [
+          "React 19",
+          "Vite 8",
+          "Tailwind CSS 4"
+        ],
+        "packages": [
+          "shadcn/ui",
+          "Radix UI",
+          "GSAP",
+          "React Router",
+          "i18next",
+          "react-i18next",
+          "Lucide React"
+        ]
+      },
+      "img": "/images/projects/portfolio.png",
+      "source": "https://github.com/samirajaj/portfolio",
+      "live": "https://www.samirajaj.me",
+      "featured": false
+    },
+    {
+      "name": "MediSys",
+      "description": {
+        "en": "A console-based hospital management system for managing doctors, patients, treatments, and reports. It was built to apply object-oriented programming and custom data-structure concepts in C#.",
+        "ar": "نظام لإدارة المستشفى عبر سطر الأوامر لإدارة الأطباء والمرضى والعلاجات والتقارير، تم تطويره لتطبيق مفاهيم البرمجة كائنية التوجه وهياكل البيانات باستخدام C#."
+      },
+      "stack": {
+        "languages": [
+          "C#"
+        ],
+        "frameworks": [
+          ".NET 10"
+        ],
+        "packages": [],
+        "storage": "JSON files"
+      },
+      "img": "/images/projects/medisys.png",
+      "source": "https://github.com/samirajaj/medisys",
+      "live": null,
+      "featured": false
+    }
+  ]
+}
