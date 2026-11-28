@@ -14,6 +14,11 @@ type Experience = {
   period: Period<"current", "completed">;
   description: Localized;
   technologies: string[];
+  media: {
+    logo: string;
+    image: string;
+    alt: Localized;
+  };
 };
 
 type Project = {
@@ -22,6 +27,7 @@ type Project = {
   name: Localized;
   context: "freelance" | "team" | "institutional" | null;
   description: Localized;
+  contribution?: Localized;
   technologies: string[];
   logo?: string;
   img: string | null;

@@ -100,6 +100,24 @@
   margin-inline: auto;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .portfolio-revealed {
+    animation: portfolio-enter 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  @keyframes portfolio-enter {
+    from {
+      opacity: 0.86;
+      transform: translateY(10px);
+    }
+
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -62,7 +62,15 @@
         "en": "Contributes to the modernization of existing software systems, the analysis of business requirements, and the development and deployment of applications for the ministry.",
         "ar": "المساهمة في تحديث الأنظمة البرمجية القائمة، وتحليل متطلبات العمل، وتطوير تطبيقات الوزارة ونشرها."
       },
-      "technologies": [".NET", "C#", "React", "TypeScript", "Docker"]
+      "technologies": [".NET", "C#", "React", "TypeScript", "Docker"],
+      "media": {
+        "logo": "/images/experience/syrian-emblem-gold.svg",
+        "image": "/images/experience/ministry-building.webp",
+        "alt": {
+          "en": "Ministry of Public Works and Housing building",
+          "ar": "مبنى وزارة الأشغال العامة والإسكان"
+        }
+      }
     },
     {
       "id": "digit",
@@ -83,7 +91,15 @@
         "en": "Contributed to developing the web application for DIGIT's management platform, working within the software development team.",
         "ar": "المساهمة في تطوير تطبيق الويب لمنصة DIGIT الإدارية، ضمن فريق التطوير البرمجي."
       },
-      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"]
+      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      "media": {
+        "logo": "/images/experience/digit-logo.png",
+        "image": "/images/experience/digit-building.webp",
+        "alt": {
+          "en": "DIGIT building",
+          "ar": "مبنى DIGIT"
+        }
+      }
     }
   ],
   "project": [
@@ -116,12 +132,16 @@
       "context": "team",
       "status": null,
       "description": {
-        "en": "A platform for managing room reservations, events, attendance, and digital tickets, with substantial contributions to the development of its web application.",
-        "ar": "منصة لإدارة حجوزات القاعات والفعاليات، وتسجيل الحضور وإصدار التذاكر الرقمية، مع مساهمة رئيسية في تطوير تطبيق الويب."
+        "en": "A platform for managing room reservations, events, attendance, and digital tickets.",
+        "ar": "منصة لإدارة حجوزات القاعات والفعاليات، وتسجيل الحضور وإصدار التذاكر الرقمية."
+      },
+      "contribution": {
+        "en": "Contributed substantially to the development of its web application.",
+        "ar": "مساهمة رئيسية في تطوير تطبيق الويب."
       },
       "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       "plannedTechnologies": null,
-      "logo": "/images/experience/digit.jpg",
+      "logo": "/images/experience/digit-logo.png",
       "img": null,
       "live": "https://beta-app.digit-sy.com",
       "source": null
@@ -136,8 +156,12 @@
       "context": "institutional",
       "status": null,
       "description": {
-        "en": "A workflow and task management system, adapted and localized from an existing platform for institutional use. Contributions included adapting the interfaces and preparing the application for deployment.",
-        "ar": "نظام لتنظيم سير العمل وتوزيع المهام ومتابعة إنجازها. شملت المساهمة تعريب المنصة القائمة وتهيئتها للاستخدام المؤسسي ونشرها."
+        "en": "A workflow and task management system, adapted and localized from an existing platform for institutional use.",
+        "ar": "نظام لتنظيم سير العمل وتوزيع المهام ومتابعة إنجازها."
+      },
+      "contribution": {
+        "en": "Contributions included adapting the interfaces and preparing the application for deployment.",
+        "ar": "شملت المساهمة تعريب المنصة القائمة وتهيئتها للاستخدام المؤسسي ونشرها."
       },
       "technologies": ["React", "TypeScript", "Django", "Docker"],
       "plannedTechnologies": null,
