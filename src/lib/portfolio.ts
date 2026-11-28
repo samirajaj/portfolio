@@ -30,6 +30,7 @@ type Project = {
   contribution?: Localized;
   technologies: string[];
   logo?: string;
+  cover?: string;
   img: string | null;
   source: string | null;
   live: string | null;

@@ -100,21 +100,316 @@
   margin-inline: auto;
 }
 
+:root {
+  --inline-direction: 1;
+  --inline-gradient: 90deg;
+  --visual-side: 84%;
+}
+
+[dir="rtl"] {
+  --inline-direction: -1;
+  --inline-gradient: 270deg;
+  --visual-side: 16%;
+}
+
+.hero-dark-art {
+  background:
+    radial-gradient(ellipse at var(--visual-side) 56%, color-mix(in srgb, var(--brand-amber) 8%, transparent), transparent 60%),
+    linear-gradient(160deg, var(--surface-subtle), var(--background) 70%);
+}
+
+.hero-watermark {
+  position: absolute;
+  inset-block-start: 50%;
+  inset-inline-start: clamp(0.5rem, 4vw, 4rem);
+  width: clamp(10rem, 43vw, 35rem);
+  aspect-ratio: 1;
+  translate: 0 -50%;
+  scale: calc(var(--inline-direction) * -1) 1;
+  background: color-mix(in srgb, var(--foreground) 6%, transparent);
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+
+.portfolio-about {
+  background: linear-gradient(var(--inline-gradient), var(--background), color-mix(in srgb, var(--secondary) 48%, var(--background)));
+}
+
+.about-intro {
+  position: relative;
+  padding-inline-start: clamp(1rem, 2.5vw, 1.75rem);
+}
+
+.about-intro::before {
+  position: absolute;
+  inset-block: 0.25rem;
+  inset-inline-start: 0;
+  width: 2px;
+  background: var(--brand-amber);
+  transform-origin: top;
+  content: "";
+}
+
+.feature-panel {
+  --feature-foreground: #f0f2f4;
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: center;
+  height: 100%;
+  overflow: hidden;
+  background: var(--brand-charcoal);
+  color: var(--feature-foreground);
+}
+
+.feature-media,
+.feature-scrim,
+.feature-panel:not([data-has-image])::before {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.feature-panel[data-feature-layout="wide"] .feature-media img {
+  object-position: center 38%;
+}
+
+@media (width < 48rem) {
+  :is([data-organization="digit"], [data-project="digit-management-system"]) .feature-media img {
+    scale: 1.18;
+    transform-origin: center bottom;
+  }
+}
+
+.feature-scrim {
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--brand-charcoal) 10%, transparent),
+    color-mix(in srgb, var(--brand-charcoal) 56%, transparent) 5.5rem,
+    color-mix(in srgb, var(--brand-charcoal) 95%, transparent) 10rem,
+    var(--brand-charcoal)
+  );
+}
+
+.feature-copy {
+  position: relative;
+  padding: clamp(1.25rem, 4vw, 3.25rem);
+}
+
+.feature-panel[data-has-image] .feature-copy {
+  padding-block-start: clamp(10rem, 26vw, 13rem);
+}
+
+.experience-feature {
+  min-height: clamp(19rem, 34vw, 28rem);
+}
+
+.experience-feature .feature-copy {
+  padding-inline: 0;
+  padding-block-end: clamp(2rem, 5vw, 4.25rem);
+}
+
+.project-feature {
+  min-height: 15rem;
+}
+
+.project-feature[data-feature-layout="vertical"] {
+  min-height: 21rem;
+  align-items: end;
+}
+
+.feature-logo {
+  border-radius: var(--radius);
+  background: var(--logo-background);
+}
+
+.feature-muted {
+  color: color-mix(in srgb, var(--feature-foreground) 91%, var(--brand-charcoal));
+}
+
+.feature-technologies {
+  max-width: 55ch;
+}
+
+.feature-state {
+  border-color: color-mix(in srgb, var(--brand-amber-light) 35%, transparent);
+  background: color-mix(in srgb, var(--brand-amber-light) 13%, transparent);
+  color: var(--brand-amber-light);
+}
+
+.feature-link {
+  color: var(--feature-foreground);
+  text-decoration-color: color-mix(in srgb, currentColor 55%, transparent);
+}
+
+.feature-link:hover {
+  color: var(--brand-amber-light);
+}
+
+.feature-link:focus-visible {
+  outline: 2px solid var(--brand-amber-light);
+  outline-offset: 2px;
+}
+
+.feature-panel:not([data-has-image])::before {
+  opacity: 0.75;
+  mask-image: linear-gradient(var(--inline-gradient), transparent 6%, #000 88%);
+  content: "";
+}
+
+.feature-panel[data-project="dar-al-fajr"]::before {
+  background:
+    repeating-linear-gradient(118deg, transparent 0 18px, color-mix(in srgb, var(--brand-amber) 17%, transparent) 19px 20px),
+    radial-gradient(ellipse at var(--visual-side) 45%, color-mix(in srgb, var(--brand-amber) 27%, transparent), transparent 65%);
+}
+
+.feature-panel[data-project="masarat"]::before {
+  background:
+    radial-gradient(circle at center, color-mix(in srgb, var(--brand-amber-light) 25%, transparent) 1px, transparent 1.6px) 0 0 / 19px 19px,
+    radial-gradient(ellipse at var(--visual-side) center, color-mix(in srgb, var(--brand-amber) 18%, transparent), transparent 70%);
+}
+
+.feature-panel[data-project="sirr"]::before {
+  background:
+    repeating-radial-gradient(circle at var(--visual-side) 14%, transparent 0 34px, color-mix(in srgb, var(--brand-amber) 30%, transparent) 35px 36px),
+    radial-gradient(ellipse at var(--visual-side) 16%, color-mix(in srgb, var(--brand-amber) 27%, transparent), transparent 72%);
+  mask-image: linear-gradient(180deg, #000, transparent 86%);
+}
+
+@media (min-width: 48rem) {
+  .feature-panel[data-feature-layout="wide"] .feature-scrim {
+    background: linear-gradient(
+      var(--inline-gradient),
+      var(--brand-charcoal),
+      color-mix(in srgb, var(--brand-charcoal) 96%, transparent) 42%,
+      color-mix(in srgb, var(--brand-charcoal) 86%, transparent) 58%,
+      color-mix(in srgb, var(--brand-charcoal) 45%, transparent) 77%,
+      color-mix(in srgb, var(--brand-charcoal) 5%, transparent)
+    );
+  }
+
+  .feature-panel[data-feature-layout="wide"] .feature-copy {
+    padding-block-start: clamp(2rem, 5vw, 4.25rem);
+  }
+}
+
+.portfolio-work {
+  background: linear-gradient(180deg, var(--surface-subtle), var(--background) 32%);
+}
+
+.portfolio-skills {
+  position: relative;
+  isolation: isolate;
+  background: var(--surface-subtle);
+}
+
+.portfolio-skills::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: radial-gradient(circle, color-mix(in srgb, var(--brand-ink) 15%, transparent) 1px, transparent 1.3px) 0 0 / 22px 22px;
+  mask-image: linear-gradient(var(--inline-gradient), transparent 42%, #000);
+  content: "";
+}
+
+.education-timeline {
+  position: relative;
+  padding-inline-start: 1.5rem;
+}
+
+.education-timeline::before {
+  position: absolute;
+  inset-block: 0.5rem 0;
+  inset-inline-start: 0.25rem;
+  width: 1px;
+  background: var(--border);
+  transform-origin: top;
+  content: "";
+}
+
+.education-stop {
+  position: relative;
+}
+
+.education-stop::before {
+  position: absolute;
+  inset-block-start: 0.5rem;
+  inset-inline-start: -1.5rem;
+  width: 0.5625rem;
+  height: 0.5625rem;
+  border-radius: 100%;
+  background: var(--brand-amber);
+  content: "";
+}
+
+.portfolio-contact {
+  background:
+    radial-gradient(ellipse at var(--visual-side) 100%, color-mix(in srgb, var(--brand-amber) 19%, transparent), transparent 64%),
+    linear-gradient(180deg, var(--background), var(--secondary));
+}
+
+.portfolio-contact h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
 @media (prefers-reduced-motion: no-preference) {
   .portfolio-revealed {
-    animation: portfolio-enter 520ms cubic-bezier(0.22, 0.61, 0.36, 1);
+    animation: portfolio-enter 520ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .portfolio-revealed[data-portfolio-reveal="cover"] {
+    --enter-x: calc(-14px * var(--inline-direction));
+    --enter-y: 0px;
+  }
+
+  .portfolio-revealed[data-portfolio-reveal="project"] {
+    --enter-y: 14px;
+  }
+
+  .portfolio-revealed[data-portfolio-reveal="skill"]:nth-child(3n + 2) { animation-delay: 55ms; }
+  .portfolio-revealed[data-portfolio-reveal="skill"]:nth-child(3n) { animation-delay: 100ms; }
+
+  .portfolio-revealed[data-portfolio-reveal="links"] {
+    --enter-x: calc(12px * var(--inline-direction));
+    --enter-y: 0px;
+  }
+
+  .about-intro.portfolio-revealed::before,
+  .education-timeline.portfolio-revealed::before {
+    animation: portfolio-line 680ms cubic-bezier(0.22, 0.61, 0.36, 1) backwards;
+  }
+
+  .feature-media {
+    transition: scale 850ms cubic-bezier(0.22, 0.61, 0.36, 1);
+  }
+
+  .skill-icon,
+  .contact-links a {
+    transition: transform 220ms ease-out, color 220ms ease-out;
+  }
+
+  @media (hover: hover) {
+    .feature-panel:hover .feature-media { scale: 1.035; }
+    .portfolio-skills li:hover .skill-icon,
+    .contact-links a:hover { transform: translateY(-2px); }
   }
 
   @keyframes portfolio-enter {
     from {
       opacity: 0.86;
-      transform: translateY(10px);
+      transform: translate(var(--enter-x, 0px), var(--enter-y, 10px));
     }
 
     to {
       opacity: 1;
-      transform: translateY(0);
+      transform: translate(0);
     }
+  }
+
+  @keyframes portfolio-line {
+    from { transform: scaleY(0); }
+    to { transform: scaleY(1); }
   }
 }
 

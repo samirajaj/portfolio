@@ -5,7 +5,6 @@ export const brandAssets = {
   portrait: "/brand/logos/portrait.svg",
   pattern: "/brand/pattern.svg",
   heroBackgroundLight: "/brand/backgrounds/hero-background-light.webp",
-  heroBackgroundDark: "/brand/backgrounds/hero-background-dark.webp",
   openGraph: "/brand/social/og-image.png",
   avatar: "/brand/social/avatar.png",
   icon192: "/brand/icons/icon-192.png",

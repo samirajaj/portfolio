@@ -142,6 +142,7 @@
       "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       "plannedTechnologies": null,
       "logo": "/images/experience/digit-logo.png",
+      "cover": "/images/experience/digit-building.webp",
       "img": null,
       "live": "https://beta-app.digit-sy.com",
       "source": null
