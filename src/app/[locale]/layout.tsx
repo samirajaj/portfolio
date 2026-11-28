@@ -45,7 +45,6 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      id="top"
       className="scroll-pt-28 motion-safe:scroll-smooth"
       suppressHydrationWarning
     >

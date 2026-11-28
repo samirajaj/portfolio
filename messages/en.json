@@ -1,18 +1,18 @@
 {
   "Navigation": {
-    "work": "Selected work",
+    "about": "About",
     "experience": "Experience",
+    "work": "Projects",
+    "skills": "Technical Skills",
     "education": "Education",
-    "about": "About me",
-    "contact": "Let’s talk",
+    "contact": "Contact",
     "switchLanguage": "العربية",
     "switchLanguageLabel": "View this portfolio in Arabic",
-    "services": "Services",
     "primary": "Main navigation",
     "skip": "Skip to content",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "menuDescription": "Explore my work, services, and experience, or get in touch."
+    "menuDescription": "Professional experience, projects, and technical skills."
   },
   "Theme": {
     "toggle": "Change color theme",
@@ -20,116 +20,49 @@
     "switchToDark": "Switch to dark mode"
   },
   "Hero": {
-    "eyebrow": "Web developer · Damascus, Syria",
-    "viewWork": "Explore my work",
-    "contact": "Let’s talk",
-    "scroll": "Explore my portfolio",
-    "intro": "Hello, I’m {name}.",
-    "portraitAlt": "Illustrated portrait of Samir Ajaj",
-    "caption": "Thoughtful work. Personal attention."
+    "portraitAlt": "Illustrated portrait of Samir Ajaj"
   },
   "Work": {
-    "eyebrow": "Selected work",
-    "title": "A few ideas brought to life.",
-    "description": "Websites, stores, and platforms with a clear purpose. Explore what each project helps people do.",
+    "group": {
+      "professional": "Professional Projects",
+      "personal": "Personal Projects"
+    },
+    "context": {
+      "freelance": "Freelance project",
+      "team": "Team project",
+      "institutional": "Institutional project"
+    },
+    "status": {
+      "planning": "In planning"
+    },
     "live": "Visit website",
     "source": "Code on GitHub",
-    "builtWith": "Built with",
+    "projectSource": "Project on GitHub",
+    "builtWith": "Technologies",
+    "plannedTechnologies": "Planned technologies",
     "more": "More projects on GitHub",
     "preview": "{name} website preview"
   },
-  "Experience": {
-    "eyebrow": "Experience",
-    "title": "Experience behind the work.",
-    "description": "Independent projects and collaboration with a product team.",
-    "present": "Present",
-    "at": "at"
+  "Period": {
+    "present": "Present"
+  },
+  "Skills": {
+    "academic": "Academic study"
   },
   "Education": {
-    "eyebrow": "Education",
-    "title": "Education",
-    "present": "Present",
-    "expected": "Expected completion"
-  },
-  "About": {
-    "eyebrow": "A little about me",
-    "title": "A developer you can talk to.",
-    "description": "I care about the whole product: what people need, how clearly it works, and how reliably it can grow.",
-    "capabilities": {
-      "products": {
-        "title": "Useful web products",
-        "description": "Clear, responsive experiences designed around the people who use them."
-      },
-      "systems": {
-        "title": "Reliable foundations",
-        "description": "Well-structured frontend and backend systems that remain practical to maintain."
-      },
-      "bilingual": {
-        "title": "English and Arabic",
-        "description": "Complete bilingual experiences with natural content, accessible layouts, and proper RTL support."
-      }
-    },
-    "technologyTitle": "For hiring teams",
-    "technologyDescription": "My main development tools. The projects above show how I put them to work.",
-    "linkedin": "View my LinkedIn"
+    "status": {
+      "graduated": "Graduated",
+      "enrolled": "Currently enrolled"
+    }
   },
   "Contact": {
-    "eyebrow": "Your next project",
-    "title": "Let’s make something useful.",
-    "description": "Have an idea, an existing website to improve, or a role on your team? Tell me a little about it.",
-    "email": "Email me",
-    "linkedin": "LinkedIn",
+    "email": "Email",
     "github": "GitHub",
-    "telegram": "Telegram",
-    "note": "Project enquiries and career opportunities are welcome."
+    "linkedin": "LinkedIn",
+    "telegram": "Telegram"
   },
   "Footer": {
-    "rights": "Built with care in Damascus.",
+    "copyright": "© {year} {name}",
     "backToTop": "Back to top"
-  },
-  "Trust": {
-    "label": "What you can expect",
-    "bilingual": "Arabic & English",
-    "responsive": "Built for every screen",
-    "complete": "From idea to launch"
-  },
-  "Services": {
-    "eyebrow": "How I can help",
-    "title": "The right website for your next step.",
-    "description": "Starting something new or improving what you already have? Here’s where I can help.",
-    "items": {
-      "websites": {
-        "title": "Business websites",
-        "description": "A clear home for your business, with your services, your story, and an easy way for customers to get in touch."
-      },
-      "stores": {
-        "title": "Online stores",
-        "description": "Help customers discover and order products, with practical tools to manage your catalog and orders."
-      },
-      "platforms": {
-        "title": "Platforms & business tools",
-        "description": "Turn everyday tasks into an organized online workspace, from bookings and requests to team dashboards."
-      }
-    },
-    "note": "Every project starts with your needs, with Arabic, English, and mobile usability considered from the beginning."
-  },
-  "Process": {
-    "eyebrow": "Working together",
-    "title": "Clear steps. Open communication.",
-    "description": "You know what we’re building and what comes next.",
-    "items": {
-      "discover": {
-        "title": "Understand your idea",
-        "description": "We talk about your goals, your customers, and what the website needs to do."
-      },
-      "build": {
-        "title": "Plan and build",
-        "description": "We agree on the scope, then I build the website and share progress for your feedback."
-      },
-      "launch": {
-        "title": "Launch with confidence",
-        "description": "We review the experience on different screens, prepare for launch, and discuss the next steps."
-      }
-    }
   }
 }

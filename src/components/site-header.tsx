@@ -14,29 +14,30 @@ import {
   Sheet, SheetClose, SheetContent, SheetDescription, SheetFooter,
   SheetHeader, SheetTitle, SheetTrigger,
 } from "@/components/ui/sheet";
-import { Link } from "@/i18n/navigation";
+import { getPathname } from "@/i18n/navigation";
 import { brandAssets } from "@/lib/assets";
+
+const sections = ["about", "experience", "work", "skills", "education", "contact"] as const;
 
 export function SiteHeader({ name }: { name: string }) {
   const locale = useLocale();
   const t = useTranslations("Navigation");
   const direction = locale === "ar" ? "rtl" : "ltr";
   const oppositeLocale = locale === "ar" ? "en" : "ar";
-  const sections = ["work", "services", "experience", "about"] as const;
   const navigationTarget = useRef<string | null>(null);
 
   const languageLink = (
-    <Link href="/" locale={oppositeLocale} lang={oppositeLocale} aria-label={t("switchLanguageLabel")}>
+    <a href={getPathname({ href: "/", locale: oppositeLocale })} hrefLang={oppositeLocale} lang={oppositeLocale} aria-label={t("switchLanguageLabel")}>
       <LanguagesIcon data-icon="inline-start" aria-hidden="true" />
-      {t("switchLanguage")}
-    </Link>
+      <bdi>{t("switchLanguage")}</bdi>
+    </a>
   );
 
   return (
     <header className="sticky top-0 z-40 border-b bg-background shadow-xs">
       <div className="mx-auto flex min-h-20 w-full max-w-[90rem] items-center justify-between gap-3 px-4 py-3 sm:gap-4 sm:px-6 lg:px-10">
         <a href="#top" aria-label={name} className="flex min-h-11 min-w-0 items-center gap-3 rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring">
-          <Image src={brandAssets.icon192} alt="" width={44} height={44} className="size-11 shrink-0" priority />
+          <Image src={brandAssets.icon192} alt="" width={44} height={44} className="size-11 shrink-0" loading="eager" />
           <span className="min-w-0 text-base leading-6 font-medium rtl:leading-7">{name}</span>
         </a>
 
@@ -44,9 +45,15 @@ export function SiteHeader({ name }: { name: string }) {
           <NavigationMenuList className="gap-1">
             {sections.map((section) => (
               <NavigationMenuItem key={section}>
-                <NavigationMenuLink asChild className="min-h-11 justify-center px-4 motion-reduce:transition-none">
-                  <a href={`#${section}`}>{t(section)}</a>
-                </NavigationMenuLink>
+                {section === "contact" ? (
+                  <Button className="ms-1 min-h-11 px-5" asChild>
+                    <a href="#contact">{t(section)}</a>
+                  </Button>
+                ) : (
+                  <NavigationMenuLink asChild className="min-h-11 justify-center px-4 motion-reduce:transition-none">
+                    <a href={`#${section}`}>{t(section)}</a>
+                  </NavigationMenuLink>
+                )}
               </NavigationMenuItem>
             ))}
           </NavigationMenuList>
@@ -55,9 +62,6 @@ export function SiteHeader({ name }: { name: string }) {
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="outline" className="hidden min-h-11 sm:inline-flex" asChild>{languageLink}</Button>
           <ThemeToggle />
-          <Button className="hidden min-h-11 px-5 xl:inline-flex" asChild>
-            <a href="#contact">{t("contact")}</a>
-          </Button>
           <Sheet>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="size-11 xl:hidden" aria-label={t("openMenu")}>
@@ -83,7 +87,7 @@ export function SiteHeader({ name }: { name: string }) {
                 <SheetDescription>{t("menuDescription")}</SheetDescription>
               </SheetHeader>
               <nav aria-label={t("primary")} className="flex flex-col gap-2 px-4">
-                {[...sections, "contact" as const].map((section) => (
+                {sections.map((section) => (
                   <SheetClose key={section} asChild>
                     <Button variant={section === "contact" ? "default" : "ghost"} className="h-auto min-h-12 justify-start py-3" asChild>
                       <a href={`#${section}`} onClick={() => { navigationTarget.current = section; }}>{t(section)}</a>
@@ -92,7 +96,9 @@ export function SiteHeader({ name }: { name: string }) {
                 ))}
               </nav>
               <SheetFooter>
-                <Button variant="outline" className="min-h-11" asChild>{languageLink}</Button>
+                <SheetClose asChild>
+                  <Button variant="outline" className="min-h-11" asChild>{languageLink}</Button>
+                </SheetClose>
               </SheetFooter>
             </SheetContent>
           </Sheet>

@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   return (["en", "ar"] as const).map((locale) => ({
     url: `${siteUrl}/${locale}`,
-    lastModified: new Date("2026-09-08"),
+    lastModified: new Date("2026-11-28"),
     changeFrequency: "monthly",
     priority: 1,
     alternates: { languages },
