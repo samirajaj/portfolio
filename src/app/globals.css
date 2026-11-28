@@ -95,6 +95,11 @@
 }
 [lang="ar"] { --font-body: "Noto Sans Arabic Variable", "Inter Variable", Tahoma, sans-serif; }
 
+@utility site-container {
+  width: min(74rem, calc(100% - clamp(2rem, 8vw, 5rem)));
+  margin-inline: auto;
+}
+
 @layer base {
   * {
     @apply border-border outline-ring/50;

@@ -45,7 +45,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className="scroll-pt-28 motion-safe:scroll-smooth"
+      className="scroll-pt-[5.5rem] motion-safe:scroll-smooth"
       suppressHydrationWarning
     >
       <body className="font-sans text-base leading-7 antialiased rtl:leading-8">

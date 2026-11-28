@@ -3,15 +3,8 @@ import Image from "next/image";
 import { hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { notFound } from "next/navigation";
-import {
-  ArrowDownIcon,
-  ArrowUpIcon,
-  Building2Icon,
-  CodeXmlIcon,
-  ExternalLinkIcon,
-  MailIcon,
-  SendIcon,
-} from "lucide-react";
+import type { ReactNode } from "react";
+import { ArrowDownIcon, ArrowUpIcon, ExternalLinkIcon } from "lucide-react";
 
 import { SiteHeader } from "@/components/site-header";
 import { Badge } from "@/components/ui/badge";
@@ -24,14 +17,16 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { Item, ItemContent, ItemDescription, ItemGroup, ItemMedia, ItemTitle } from "@/components/ui/item";
+import { Separator } from "@/components/ui/separator";
 import { type Locale, routing } from "@/i18n/routing";
 import { brandAssets } from "@/lib/assets";
-import { formatPortfolioDate, portfolio, projectGroups, type PortfolioPeriod } from "@/lib/portfolio";
+import { formatPortfolioDate, portfolio, type PortfolioPeriod } from "@/lib/portfolio";
+import { cn } from "@/lib/utils";
 
 const siteUrl = "https://www.samirajaj.me";
-const container = "mx-auto w-full max-w-[90rem] px-4 sm:px-6 lg:px-10";
-const prose = "max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:leading-8";
+const prose = "max-w-prose text-base leading-7 text-pretty text-muted-foreground rtl:max-w-[62ch] rtl:leading-8";
+const entryTitle = "text-lg leading-snug font-semibold text-pretty rtl:leading-relaxed";
+const textLink = "min-h-11 justify-start px-0 underline decoration-foreground/40 underline-offset-4 hover:text-brand hover:decoration-current";
 
 type PageProps = {
   params: Promise<{ locale: string }>;
@@ -157,248 +152,281 @@ export default async function PortfolioPage({ params }: PageProps) {
 
       <main id="main-content" tabIndex={-1}>
         <section id="top" tabIndex={-1} aria-labelledby="hero-title" className="relative isolate overflow-hidden">
-          <div aria-hidden="true" className="pointer-events-none absolute inset-0 rtl:-scale-x-100">
+          <div aria-hidden="true" className="pointer-events-none absolute inset-0 opacity-50 rtl:-scale-x-100">
             <div className="absolute inset-0 bg-cover bg-left dark:hidden rtl:bg-right lg:bg-center" style={{ backgroundImage: `url(${brandAssets.heroBackgroundLight})` }} />
             <div className="absolute inset-0 hidden bg-cover bg-left dark:block rtl:bg-right lg:bg-center" style={{ backgroundImage: `url(${brandAssets.heroBackgroundDark})` }} />
-            <div className="absolute inset-0 bg-background/40 dark:hidden" />
           </div>
-          <div className={`${container} relative grid items-center gap-8 py-10 sm:py-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,.65fr)] lg:gap-16 lg:py-16`}>
-            <div className="flex min-w-0 flex-col items-start gap-5">
-              <div className="flex flex-col gap-1">
-                <h1 id="hero-title" className="text-3xl leading-snug font-semibold tracking-tight text-balance sm:text-4xl lg:text-[2.5rem] rtl:leading-relaxed rtl:tracking-normal">
+          <div className="site-container relative grid grid-cols-[minmax(0,1fr)_clamp(4.75rem,23vw,9rem)] items-center gap-x-3 gap-y-5 py-11 motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 md:grid-cols-[minmax(0,1fr)_clamp(20rem,30vw,23rem)] md:gap-x-8 md:py-16 lg:gap-x-16 lg:py-20">
+            <div className="contents md:flex md:flex-col md:items-start md:gap-6">
+              <div className="col-start-1 row-start-1 flex min-w-0 flex-col gap-1">
+                <h1 id="hero-title" className="text-[clamp(2rem,8.7vw,3rem)] leading-[1.1] font-semibold tracking-tight sm:text-5xl lg:text-[clamp(3rem,5vw,4rem)] rtl:leading-[1.4] rtl:tracking-normal">
                   {profile.name[locale]}
                 </h1>
-                <p className="text-xl font-medium text-brand">{profile.role[locale]}</p>
-                <p className="text-sm text-muted-foreground">{profile.location[locale]}</p>
+                <p className="text-[1.375rem] leading-snug font-medium text-brand md:text-2xl rtl:leading-normal">{profile.role[locale]}</p>
+                <p className="mt-1 text-sm text-muted-foreground">{profile.location[locale]}</p>
               </div>
-              <p className={prose}>{profile.description[locale]}</p>
-              <TechnologyTags technologies={portfolio.coreTechnologies} label={t("Work.builtWith")} variant="secondary" />
-              <div className="flex flex-wrap gap-3">
+              <p className={`${prose} col-span-2 md:max-w-[53ch] rtl:md:max-w-[58ch]`}>{profile.description[locale]}</p>
+              <div className="col-span-2 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <Button size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
                   <a href="#work">{t("Navigation.work")}<ArrowDownIcon data-icon="inline-end" aria-hidden="true" /></a>
                 </Button>
-                <Button variant="outline" size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
-                  <a href="#contact">{t("Navigation.contact")}<MailIcon data-icon="inline-end" aria-hidden="true" /></a>
+                <Button variant="link" className={textLink} asChild>
+                  <a href="#contact">{t("Navigation.contact")}</a>
                 </Button>
               </div>
             </div>
-            <div className="relative isolate w-32 justify-self-start overflow-hidden rounded-xl rounded-ss-3xl bg-portrait p-2 sm:w-44 lg:w-full lg:max-w-xs lg:justify-self-end lg:rounded-ss-[4rem] lg:p-5">
+            <div className="relative isolate col-start-2 row-start-1 overflow-hidden rounded-xl rounded-ss-3xl bg-portrait p-1.5 md:rounded-ss-[4rem] md:p-6">
               <Image src={brandAssets.pattern} alt="" fill className="pointer-events-none object-cover" />
               <Image src={brandAssets.portrait} alt={t("Hero.portraitAlt")} width={512} height={512} className="relative h-auto w-full object-contain" preload />
             </div>
           </div>
         </section>
 
-        <section id="about" tabIndex={-1} className="py-12 lg:py-16" aria-labelledby="about-title">
-          <div className={container}>
-            <SectionHeading id="about-title">{t("Navigation.about")}</SectionHeading>
-            <div className="mt-5 flex flex-col gap-4">
-              {profile.bio[locale].map((paragraph) => <p key={paragraph} className={prose}>{paragraph}</p>)}
-            </div>
+        <PortfolioSection id="about" title={t("Navigation.about")} split>
+          <div className="flex flex-col gap-4">
+            {profile.bio[locale].map((paragraph) => <p key={paragraph} className={prose}>{paragraph}</p>)}
           </div>
-        </section>
+        </PortfolioSection>
 
-        <section id="experience" tabIndex={-1} className="bg-surface py-12 lg:py-16" aria-labelledby="experience-title">
-          <div className={`${container} grid items-start gap-8 lg:grid-cols-[minmax(0,.65fr)_minmax(0,1.35fr)] lg:gap-16`}>
-            <SectionHeading id="experience-title">{t("Navigation.experience")}</SectionHeading>
-            <ItemGroup className="gap-8">
-              {portfolio.experience.map(({ id, company, role, period, description, technologies, img }) => (
-                <Item key={id} role="listitem" asChild className="items-start gap-4 p-0">
-                  <article>
-                    <ItemMedia variant="logo">
-                      {img ? <Image src={img} alt="" width={48} height={48} /> : <Building2Icon size={24} className="text-brand" aria-hidden="true" />}
-                    </ItemMedia>
-                    <ItemContent className="gap-2">
-                      <ItemTitle><h3><bdi>{company[locale]}</bdi></h3></ItemTitle>
-                      <p className="text-base font-medium text-brand">{role[locale]}</p>
-                      <DateRange period={period} locale={locale} precision="month" present={t("Period.present")} />
-                      <ItemDescription>{description[locale]}</ItemDescription>
-                      <TechnologyTags technologies={technologies} label={t("Work.builtWith")} />
-                    </ItemContent>
-                  </article>
-                </Item>
-              ))}
-            </ItemGroup>
-          </div>
-        </section>
-
-        <section id="work" tabIndex={-1} className="py-12 lg:py-16" aria-labelledby="work-title">
-          <div className={container}>
-            <SectionHeading id="work-title">{t("Navigation.work")}</SectionHeading>
-            <div className="mt-8 flex flex-col gap-10">
-              {projectGroups.map((group) => (
-                <div key={group}>
-                  <h3 className="text-lg font-semibold">{t(`Work.group.${group}`)}</h3>
-                  <div className="mt-4 grid items-start gap-6 md:grid-cols-2 lg:grid-cols-3">
-                    {portfolio.project.filter((project) => project.group === group).map((project) => {
-                      const headingId = `project-${project.id}`;
-                      const name = project.name[locale];
-
-                      return (
-                        <article key={project.id} aria-labelledby={headingId} className="min-w-0">
-                          <Card className={project.img ? "gap-5 pt-0" : "gap-5"}>
-                            {project.img && (
-                              <div className="relative aspect-video overflow-hidden bg-muted">
-                                <Image src={project.img} alt={t("Work.preview", { name })} fill sizes="(max-width: 639px) calc(100vw - 32px), (max-width: 767px) calc(100vw - 48px), (max-width: 1023px) calc((100vw - 72px) / 2), (max-width: 1439px) calc((100vw - 128px) / 3), 438px" className="object-cover object-top" />
-                              </div>
-                            )}
-                            <CardHeader className="gap-2 px-5 sm:px-6">
-                              <CardTitle><h4 id={headingId}><bdi>{name}</bdi></h4></CardTitle>
-                              {project.context && <Badge variant="secondary">{t(`Work.context.${project.context}`)}</Badge>}
-                              {project.status && <Badge variant="secondary">{t(`Work.status.${project.status}`)}</Badge>}
-                              <CardDescription><p>{project.description[locale]}</p></CardDescription>
-                            </CardHeader>
-                            <CardContent className="px-5 pb-1 sm:px-6">
-                              {project.plannedTechnologies ? (
-                                <div className="flex flex-col gap-2">
-                                  <p id={`${headingId}-planned`} className="text-sm font-medium">{t("Work.plannedTechnologies")}</p>
-                                  <TechnologyTags technologies={project.plannedTechnologies} labelledBy={`${headingId}-planned`} />
-                                </div>
-                              ) : (
-                                <TechnologyTags technologies={project.technologies} label={t("Work.builtWith")} />
-                              )}
-                            </CardContent>
-                            {(project.live || project.source) && (
-                              <CardFooter className="flex-wrap gap-2 px-5 sm:px-6">
-                                {project.live && (
-                                  <Button variant="outline" className="min-h-11" asChild>
-                                    <a href={project.live} target="_blank" rel="noopener noreferrer">
-                                      {t("Work.live")}<ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
-                                      <span className="sr-only"> – <bdi>{name}</bdi></span>
-                                    </a>
-                                  </Button>
-                                )}
-                                {project.source && (
-                                  <Button variant="ghost" className="min-h-11" asChild>
-                                    <a href={project.source} target="_blank" rel="noopener noreferrer">
-                                      {t(project.status === "planning" ? "Work.projectSource" : "Work.source")}
-                                      <span className="sr-only"> – <bdi>{name}</bdi></span>
-                                    </a>
-                                  </Button>
-                                )}
-                              </CardFooter>
-                            )}
-                          </Card>
-                        </article>
-                      );
-                    })}
+        <PortfolioSection id="experience" title={t("Navigation.experience")} split>
+          <ul role="list" className="divide-y">
+            {portfolio.experience.map(({ id, company, role, period, description, technologies }) => (
+              <li key={id} className="py-7 first:pt-0 last:pb-0">
+                <article className="flex flex-col gap-3">
+                  <div className="flex flex-col items-start gap-1 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-x-6">
+                    <div className="min-w-0">
+                      <h3 className={entryTitle}><bdi>{company[locale]}</bdi></h3>
+                      <p className="text-sm font-medium text-brand">{role[locale]}</p>
+                    </div>
+                    <DateRange period={period} locale={locale} precision="month" present={t("Period.present")} />
                   </div>
-                </div>
-              ))}
+                  <p className={prose}>{description[locale]}</p>
+                  <TechnologyList technologies={technologies} label={t("Work.builtWith")} />
+                </article>
+              </li>
+            ))}
+          </ul>
+        </PortfolioSection>
+
+        <PortfolioSection id="work" title={t("Navigation.work")}>
+          <div className="flex flex-col gap-12 sm:gap-14">
+            <div>
+              <h3 className="text-lg font-semibold">{t("Work.group.professional")}</h3>
+              <ul role="list" className="mt-4 divide-y border-y">
+                {portfolio.project.filter(({ group }) => group === "professional").map((project) => {
+                  const headingId = `project-${project.id}`;
+                  const name = project.name[locale];
+
+                  return (
+                    <li key={project.id}>
+                      <article aria-labelledby={headingId} className="grid gap-x-8 gap-y-3 py-6 md:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.8fr)_8rem] lg:py-7">
+                        <div className="flex min-w-0 items-start gap-3">
+                          {project.logo && (
+                            <Image src={project.logo} alt="" width={40} height={40} className="mt-1 size-10 shrink-0 rounded-md bg-logo object-contain" />
+                          )}
+                          <div>
+                            <h4 id={headingId} className={entryTitle}><bdi>{name}</bdi></h4>
+                            {project.context && <p className="text-sm text-muted-foreground">{t(`Work.context.${project.context}`)}</p>}
+                          </div>
+                        </div>
+                        <div className="flex flex-col gap-2">
+                          <p className={prose}>{project.description[locale]}</p>
+                          <TechnologyList technologies={project.technologies} label={t("Work.builtWith")} />
+                        </div>
+                        {(project.live || project.source) && (
+                          <div className="-my-2 md:col-start-2 lg:col-start-3 lg:justify-self-end">
+                            <ProjectLinks project={project} name={name} t={t} />
+                          </div>
+                        )}
+                      </article>
+                    </li>
+                  );
+                })}
+              </ul>
             </div>
-            <div className="mt-6 flex justify-center">
-              <Button variant="ghost" className="min-h-11" asChild>
+
+            <div>
+              <h3 className="text-lg font-semibold">{t("Work.group.personal")}</h3>
+              <div className="mt-5 grid max-w-lg gap-5 md:max-w-none md:grid-cols-3 lg:gap-6">
+                {portfolio.project.filter(({ group }) => group === "personal").map((project) => {
+                  const headingId = `project-${project.id}`;
+                  const name = project.name[locale];
+
+                  return (
+                    <article key={project.id} aria-labelledby={headingId} className="min-w-0">
+                      <Card className="h-full gap-4 pt-0">
+                        {project.img ? (
+                          <div className="relative aspect-video overflow-hidden bg-muted">
+                            <Image src={project.img} alt={t("Work.preview", { name })} fill sizes="(min-width: 1264px) 379px, (min-width: 1024px) calc((100vw - 128px) / 3), (min-width: 768px) calc((92vw - 40px) / 3), (min-width: 557px) 512px, calc(92vw)" className="object-cover object-top" />
+                          </div>
+                        ) : (
+                          <div className="grid aspect-video place-items-center bg-secondary text-secondary-foreground">
+                            <h4 id={headingId} className="text-5xl leading-relaxed font-semibold tracking-tight rtl:tracking-normal"><bdi>{name}</bdi></h4>
+                          </div>
+                        )}
+                        <CardHeader className="gap-2 px-5">
+                          {project.img && <CardTitle><h4 id={headingId}><bdi>{name}</bdi></h4></CardTitle>}
+                          {project.status && <Badge variant="secondary" className="h-auto">{t(`Work.status.${project.status}`)}</Badge>}
+                          <CardDescription><p>{project.description[locale]}</p></CardDescription>
+                        </CardHeader>
+                        <CardContent className="px-5 pb-1">
+                          {project.plannedTechnologies ? (
+                            <div className="flex flex-col gap-1.5">
+                              <p id={`${headingId}-planned`} className="text-sm font-medium">{t("Work.plannedTechnologies")}</p>
+                              <TechnologyList technologies={project.plannedTechnologies} labelledBy={`${headingId}-planned`} />
+                            </div>
+                          ) : (
+                            <TechnologyList technologies={project.technologies} label={t("Work.builtWith")} />
+                          )}
+                        </CardContent>
+                        {(project.live || project.source) && (
+                          <CardFooter className="mt-auto flex-wrap gap-x-4 gap-y-0 px-5 py-0.5">
+                            <ProjectLinks project={project} name={name} t={t} />
+                          </CardFooter>
+                        )}
+                      </Card>
+                    </article>
+                  );
+                })}
+              </div>
+              <Button variant="link" className={`${textLink} mt-3`} asChild>
                 <a href={socials.github} target="_blank" rel="noopener noreferrer">
-                  <CodeXmlIcon data-icon="inline-start" aria-hidden="true" />{t("Work.more")}
+                  {t("Work.more")}<ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
                 </a>
               </Button>
             </div>
           </div>
-        </section>
+        </PortfolioSection>
 
-        <section id="skills" tabIndex={-1} className="bg-surface py-12 lg:py-16" aria-labelledby="skills-title">
-          <div className={container}>
-            <SectionHeading id="skills-title">{t("Navigation.skills")}</SectionHeading>
-            <div className="mt-8 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
-              {portfolio.skills.map(({ id, title, description, technologies, academicTechnologies }) => (
-                <Card key={id} className="min-w-0 gap-4 py-5">
-                  <CardHeader className="gap-2 px-5">
-                    <CardTitle><h3>{title[locale]}</h3></CardTitle>
-                    <CardDescription><p>{description[locale]}</p></CardDescription>
-                  </CardHeader>
-                  <CardContent className="flex flex-col gap-3 px-5">
-                    <TechnologyTags technologies={technologies} label={t("Work.builtWith")} />
-                    {academicTechnologies && (
-                      <div className="flex flex-wrap items-center gap-2">
-                        <p id={`${id}-academic`} className="text-sm text-muted-foreground">{t("Skills.academic")}</p>
-                        <TechnologyTags technologies={academicTechnologies} labelledBy={`${id}-academic`} />
-                      </div>
-                    )}
-                  </CardContent>
-                </Card>
-              ))}
-            </div>
-          </div>
-        </section>
+        <PortfolioSection id="skills" title={t("Navigation.skills")}>
+          <ul role="list" className="grid gap-x-8 gap-y-8 sm:grid-cols-2 lg:grid-cols-3 lg:gap-x-12 lg:gap-y-10">
+            {portfolio.skills.map(({ id, title, description, technologies, academicTechnologies }) => (
+              <li key={id} className="flex min-w-0 flex-col items-start gap-2">
+                <h3 className={entryTitle}>{title[locale]}</h3>
+                <p className={prose}>{description[locale]}</p>
+                <TechnologyList technologies={technologies} label={t("Work.builtWith")} />
+                {academicTechnologies && (
+                  <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                    <p id={`${id}-academic`} className="text-sm font-medium text-muted-foreground">{t("Skills.academic")}</p>
+                    <TechnologyList technologies={academicTechnologies} labelledBy={`${id}-academic`} />
+                  </div>
+                )}
+              </li>
+            ))}
+          </ul>
+        </PortfolioSection>
 
-        <section id="education" tabIndex={-1} className="py-12 lg:py-16" aria-labelledby="education-title">
-          <div className={container}>
-            <SectionHeading id="education-title">{t("Navigation.education")}</SectionHeading>
-            <ItemGroup className="mt-8 grid gap-5 md:grid-cols-2">
-              {portfolio.education.map(({ id, institution, school, field, period, img }) => (
-                <Item key={id} variant="outline" role="listitem" asChild className="items-start gap-4 p-5">
-                  <article>
-                    <ItemMedia variant="logo">
-                      <Image src={img} alt="" width={48} height={48} />
-                    </ItemMedia>
-                    <ItemContent className="gap-2">
-                      <ItemTitle><h3>{institution[locale]}</h3></ItemTitle>
-                      {school && <p className="text-sm text-muted-foreground">{school[locale]}</p>}
-                      <ItemDescription>{field[locale]}</ItemDescription>
-                      <DateRange period={period} locale={locale} precision="year" present={t("Period.present")} />
-                      <Badge variant="secondary" className="h-auto">{t(`Education.status.${period.status}`)}</Badge>
-                    </ItemContent>
-                  </article>
-                </Item>
-              ))}
-            </ItemGroup>
-          </div>
-        </section>
+        <PortfolioSection id="education" title={t("Navigation.education")} split>
+          <ul role="list" className="grid gap-x-8 gap-y-8 sm:grid-cols-2">
+            {portfolio.education.map(({ id, institution, school, field, period, img }) => (
+              <li key={id}>
+                <article className="flex items-start gap-3">
+                  <Image src={img} alt="" width={42} height={42} className="mt-1 size-10 shrink-0 rounded-md border bg-logo object-contain p-0.5" />
+                  <div className="flex min-w-0 flex-col items-start gap-1">
+                    <h3 className={entryTitle}>{institution[locale]}</h3>
+                    {school && <p className="text-sm text-muted-foreground">{school[locale]}</p>}
+                    <p className={prose}>{field[locale]}</p>
+                    <DateRange period={period} locale={locale} precision="year" present={t("Period.present")} />
+                    <Badge variant="secondary" className="mt-1 h-auto">{t(`Education.status.${period.status}`)}</Badge>
+                  </div>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </PortfolioSection>
 
-        <section id="contact" tabIndex={-1} className="bg-surface py-12 lg:py-16" aria-labelledby="contact-title">
-          <div className={container}>
-            <SectionHeading id="contact-title">{t("Navigation.contact")}</SectionHeading>
-            <div className="mt-5 flex flex-wrap items-center gap-2">
-              <Button size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
-                <a href={emailUrl}><MailIcon data-icon="inline-start" aria-hidden="true" />{t("Contact.email")}</a>
-              </Button>
-              <Button variant="ghost" className="min-h-11" asChild>
-                <a href={socials.github} target="_blank" rel="noopener noreferrer"><bdi>{t("Contact.github")}</bdi></a>
-              </Button>
-              <Button variant="ghost" className="min-h-11" asChild>
-                <a href={socials.linkedin} target="_blank" rel="noopener noreferrer"><bdi>{t("Contact.linkedin")}</bdi></a>
-              </Button>
-              <Button variant="ghost" className="min-h-11" asChild>
-                <a href={socials.telegram} target="_blank" rel="noopener noreferrer"><SendIcon data-icon="inline-start" aria-hidden="true" />{t("Contact.telegram")}</a>
-              </Button>
-            </div>
+        <PortfolioSection id="contact" title={t("Navigation.contact")} split>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-1">
+            <Button variant="link" className={textLink} asChild>
+              <a href={emailUrl}>{t("Contact.email")}</a>
+            </Button>
+            <Button variant="link" className={textLink} asChild>
+              <a href={socials.github} target="_blank" rel="noopener noreferrer"><bdi>{t("Contact.github")}</bdi></a>
+            </Button>
+            <Button variant="link" className={textLink} asChild>
+              <a href={socials.linkedin} target="_blank" rel="noopener noreferrer"><bdi>{t("Contact.linkedin")}</bdi></a>
+            </Button>
+            <Button variant="link" className={textLink} asChild>
+              <a href={socials.telegram} target="_blank" rel="noopener noreferrer">{t("Contact.telegram")}</a>
+            </Button>
           </div>
-        </section>
+        </PortfolioSection>
       </main>
 
-      <footer className={`${container} flex flex-col items-start justify-between gap-3 py-6 text-sm text-muted-foreground sm:flex-row sm:items-center`}>
-        <p>{t("Footer.copyright", { year: String(new Date().getUTCFullYear()), name: profile.name[locale] })}</p>
-        <Button variant="ghost" className="min-h-11" asChild>
-          <a href="#top">{t("Footer.backToTop")}<ArrowUpIcon data-icon="inline-end" aria-hidden="true" /></a>
-        </Button>
+      <footer className="site-container">
+        <Separator />
+        <div className="flex flex-col items-start justify-between gap-2 py-5 text-sm text-muted-foreground sm:flex-row sm:items-center">
+          <p>{t("Footer.copyright", { year: String(new Date().getUTCFullYear()), name: profile.name[locale] })}</p>
+          <Button variant="link" className={textLink} asChild>
+            <a href="#top">{t("Footer.backToTop")}<ArrowUpIcon data-icon="inline-end" aria-hidden="true" /></a>
+          </Button>
+        </div>
       </footer>
     </>
   );
 }
 
-function SectionHeading({ id, children }: { id: string; children: string }) {
+function PortfolioSection({ id, title, split = false, children }: {
+  id: string;
+  title: string;
+  split?: boolean;
+  children: ReactNode;
+}) {
+  const headingId = `${id}-title`;
+
   return (
-    <h2 id={id} className="text-2xl leading-snug font-semibold tracking-tight text-balance md:text-[1.75rem] rtl:leading-relaxed rtl:tracking-normal">
-      {children}
-    </h2>
+    <section id={id} tabIndex={-1} aria-labelledby={headingId}>
+      <div className="site-container">
+        <Separator />
+        <div className={cn("grid items-start gap-7 py-14 sm:py-16 lg:py-20", split && "lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16")}>
+          <h2 id={headingId} className="text-2xl leading-snug font-semibold tracking-tight text-balance md:text-[1.75rem] rtl:leading-relaxed rtl:tracking-normal">
+            {title}
+          </h2>
+          {children}
+        </div>
+      </div>
+    </section>
   );
 }
 
-function TechnologyTags({
-  technologies,
-  label,
-  labelledBy,
-  variant = "outline",
-}: {
+function ProjectLinks({ project, name, t }: {
+  project: (typeof portfolio.project)[number];
+  name: string;
+  t: Awaited<ReturnType<typeof getTranslations>>;
+}) {
+  return (
+    <>
+      {project.live && (
+        <Button variant="link" className={textLink} asChild>
+          <a href={project.live} target="_blank" rel="noopener noreferrer">
+            {t("Work.live")}<ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
+            <span className="sr-only"> – <bdi>{name}</bdi></span>
+          </a>
+        </Button>
+      )}
+      {project.source && (
+        <Button variant="link" className={textLink} asChild>
+          <a href={project.source} target="_blank" rel="noopener noreferrer">
+            {t(project.status === "planning" ? "Work.projectSource" : "Work.source")}
+            <span className="sr-only"> – <bdi>{name}</bdi></span>
+          </a>
+        </Button>
+      )}
+    </>
+  );
+}
+
+function TechnologyList({ technologies, label, labelledBy }: {
   technologies: string[];
   label?: string;
   labelledBy?: string;
-  variant?: "secondary" | "outline";
 }) {
   return (
-    <ul role="list" aria-label={label} aria-labelledby={labelledBy} className="flex flex-wrap gap-2">
+    <ul role="list" aria-label={label} aria-labelledby={labelledBy} className="flex flex-wrap gap-x-2 text-sm leading-6 text-muted-foreground">
       {technologies.map((technology) => (
-        <li key={technology}><Badge variant={variant}><bdi>{technology}</bdi></Badge></li>
+        <li key={technology} className="group/technology whitespace-nowrap">
+          <bdi>{technology}</bdi><span aria-hidden="true" className="ms-2 group-last/technology:hidden">·</span>
+        </li>
       ))}
     </ul>
   );

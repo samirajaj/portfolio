@@ -62,8 +62,7 @@
         "en": "Contributes to the modernization of existing software systems, the analysis of business requirements, and the development and deployment of applications for the ministry.",
         "ar": "المساهمة في تحديث الأنظمة البرمجية القائمة، وتحليل متطلبات العمل، وتطوير تطبيقات الوزارة ونشرها."
       },
-      "technologies": [".NET", "C#", "React", "TypeScript", "Docker"],
-      "img": null
+      "technologies": [".NET", "C#", "React", "TypeScript", "Docker"]
     },
     {
       "id": "digit",
@@ -84,8 +83,7 @@
         "en": "Contributed to developing the web application for DIGIT's management platform, working within the software development team.",
         "ar": "المساهمة في تطوير تطبيق الويب لمنصة DIGIT الإدارية، ضمن فريق التطوير البرمجي."
       },
-      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      "img": "/images/experience/digit.jpg"
+      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"]
     }
   ],
   "project": [
@@ -123,6 +121,7 @@
       },
       "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
       "plannedTechnologies": null,
+      "logo": "/images/experience/digit.jpg",
       "img": null,
       "live": "https://beta-app.digit-sy.com",
       "source": null

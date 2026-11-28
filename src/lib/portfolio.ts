@@ -14,18 +14,16 @@ type Experience = {
   period: Period<"current", "completed">;
   description: Localized;
   technologies: string[];
-  img: string | null;
 };
-
-export const projectGroups = ["professional", "personal"] as const;
 
 type Project = {
   id: string;
-  group: (typeof projectGroups)[number];
+  group: "professional" | "personal";
   name: Localized;
   context: "freelance" | "team" | "institutional" | null;
   description: Localized;
   technologies: string[];
+  logo?: string;
   img: string | null;
   source: string | null;
   live: string | null;
