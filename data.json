@@ -24,10 +24,10 @@
     },
     "bio": {
       "en": [
-        "Samir Ajaj develops and deploys web applications, both independently and as part of development teams."
+        "Samir Ajaj is a software developer with experience in web applications and enterprise systems."
       ],
       "ar": [
-        "يطوّر سمير عجاج تطبيقات الويب وينشرها ضمن فرق التطوير وفي مشاريع مستقلة."
+        "سمير عجاج، مطوّر برمجيات بخبرة في تطبيقات الويب والأنظمة المؤسسية."
       ]
     }
   },
@@ -116,8 +116,8 @@
         "en": "A publishing house website presenting its publications and activities, with a content management system for editorial content.",
         "ar": "موقع إلكتروني للتعريف بالدار وإصداراتها ونشاطاتها، يتضمّن نظاماً لإدارة المحتوى."
       },
-      "technologies": ["Next.js", "React", "TypeScript", "SQLite", "Tailwind CSS"],
-      "plannedTechnologies": null,
+      "languages": ["TypeScript"],
+      "cover": "/images/projects/dar-al-fajr.jpg",
       "img": null,
       "live": "https://landing.daralfajer.com",
       "source": null
@@ -139,10 +139,9 @@
         "en": "Contributed substantially to the development of its web application.",
         "ar": "مساهمة رئيسية في تطوير تطبيق الويب."
       },
-      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
-      "plannedTechnologies": null,
+      "languages": ["TypeScript"],
       "logo": "/images/experience/digit-logo.png",
-      "cover": "/images/experience/digit-building.webp",
+      "cover": "/images/projects/digit-management-system.png",
       "img": null,
       "live": "https://beta-app.digit-sy.com",
       "source": null
@@ -164,8 +163,8 @@
         "en": "Contributions included adapting the interfaces and preparing the application for deployment.",
         "ar": "شملت المساهمة تعريب المنصة القائمة وتهيئتها للاستخدام المؤسسي ونشرها."
       },
-      "technologies": ["React", "TypeScript", "Django", "Docker"],
-      "plannedTechnologies": null,
+      "languages": ["TypeScript", "Python"],
+      "cover": "/images/projects/masarat-dashboard.png",
       "img": null,
       "live": null,
       "source": null
@@ -183,8 +182,7 @@
         "en": "An open-source, self-hostable messaging project designed around temporary private chat rooms and private administrator-to-user conversations.",
         "ar": "مشروع مفتوح المصدر لمنصة مراسلة قابلة للاستضافة الذاتية، يهدف إلى إتاحة غرف محادثة خاصة ومؤقتة ومحادثات مباشرة بين المشرف والمستخدم."
       },
-      "technologies": [],
-      "plannedTechnologies": ["TypeScript", "Next.js", "NestJS", "PostgreSQL", "Docker"],
+      "languages": ["TypeScript"],
       "img": null,
       "live": null,
       "source": "https://github.com/samirajaj/sirr"
@@ -202,8 +200,7 @@
         "en": "A tool for exploring GitHub developer profiles, comparing accounts, and analyzing repositories and their activity.",
         "ar": "أداة لاستكشاف حسابات المطوّرين على GitHub ومقارنتها، وتحليل المستودعات البرمجية ونشاطها."
       },
-      "technologies": ["Next.js", "React", "TypeScript", "GitHub REST API"],
-      "plannedTechnologies": null,
+      "languages": ["TypeScript"],
       "img": "/images/projects/hubtopus.png",
       "live": "https://hubtopus.vercel.app",
       "source": "https://github.com/samirajaj/hubtopus"
@@ -221,10 +218,9 @@
         "en": "An online fashion store application with product catalogs, customer accounts, inventory, and order management.",
         "ar": "تطبيق لمتجر أزياء إلكتروني، يتيح تصفّح المنتجات وطلبها، مع أدوات لإدارة المخزون وحسابات العملاء والطلبات."
       },
-      "technologies": ["ASP.NET Core MVC", "C#", "Entity Framework Core", "SQL Server"],
-      "plannedTechnologies": null,
+      "languages": ["C#"],
       "img": "/images/projects/velora.png",
-      "live": null,
+      "live": "http://velora-website.runasp.net",
       "source": "https://github.com/samirajaj/velora"
     }
   ],
@@ -235,10 +231,6 @@
         "en": "Frontend Development",
         "ar": "واجهات المستخدم"
       },
-      "description": {
-        "en": "Building web interfaces for different devices and screen sizes.",
-        "ar": "تطوير واجهات الويب لتناسب مختلف الأجهزة والشاشات."
-      },
       "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"]
     },
     {
@@ -247,11 +239,7 @@
         "en": "Backend Development",
         "ar": "الخدمات البرمجية"
       },
-      "description": {
-        "en": "Developing application logic and APIs that connect interfaces, data, and system services.",
-        "ar": "بناء وظائف التطبيقات والخدمات التي تربط واجهات الاستخدام بالبيانات والأنظمة الأخرى."
-      },
-      "technologies": ["C#", ".NET", "ASP.NET Core", "REST APIs"]
+      "technologies": ["C#", ".NET", "ASP.NET Core MVC", "Python", "Django", "NestJS", "REST APIs"]
     },
     {
       "id": "databases",
@@ -259,22 +247,13 @@
         "en": "Databases",
         "ar": "قواعد البيانات"
       },
-      "description": {
-        "en": "Organizing, storing, and retrieving application data.",
-        "ar": "تنظيم بيانات التطبيقات وتخزينها واسترجاعها."
-      },
-      "technologies": ["SQL", "SQL Server", "MongoDB", "SQLite", "EF Core", "ADO.NET"],
-      "academicTechnologies": ["Oracle Database"]
+      "technologies": ["SQL", "SQL Server", "PostgreSQL", "MongoDB", "SQLite", "Oracle Database", "EF Core", "ADO.NET"]
     },
     {
       "id": "system-design",
       "title": {
         "en": "System Design & Modernization",
         "ar": "تصميم الأنظمة وتحديثها"
-      },
-      "description": {
-        "en": "Analyzing requirements and organizing software for maintenance and future changes.",
-        "ar": "تحليل المتطلبات وتنظيم بنية البرمجيات لتسهيل صيانتها وتحديثها."
       },
       "technologies": ["Clean Architecture", "modular architecture"]
     },
@@ -284,10 +263,6 @@
         "en": "Testing & Collaboration",
         "ar": "الاختبار والعمل ضمن فريق"
       },
-      "description": {
-        "en": "Testing software and collaborating on shared development projects.",
-        "ar": "اختبار البرمجيات والتعاون على تطوير المشاريع المشتركة."
-      },
       "technologies": ["Git", "GitHub", "Vitest", "React Testing Library", "xUnit"]
     },
     {
@@ -295,10 +270,6 @@
       "title": {
         "en": "Application Deployment",
         "ar": "نشر التطبيقات"
-      },
-      "description": {
-        "en": "Configuring environments and running applications on servers.",
-        "ar": "تهيئة بيئات التشغيل ونشر التطبيقات على الخوادم."
       },
       "technologies": ["Docker", "Linux", "Windows Server", "Nginx", "SSH"]
     }

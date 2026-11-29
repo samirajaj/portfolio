@@ -20,7 +20,16 @@
     "switchToDark": "Switch to dark mode"
   },
   "Hero": {
-    "portraitAlt": "Illustrated portrait of Samir Ajaj"
+    "portraitAlt": "Portrait of Samir Ajaj",
+    "lifecycle": "Software development life cycle",
+    "stages": {
+      "plan": "Plan",
+      "design": "Design",
+      "develop": "Develop",
+      "test": "Test",
+      "deploy": "Deploy",
+      "maintain": "Maintain"
+    }
   },
   "Work": {
     "group": {
@@ -39,15 +48,16 @@
     "source": "Code on GitHub",
     "projectSource": "Project on GitHub",
     "builtWith": "Technologies",
-    "plannedTechnologies": "Planned technologies",
+    "languages": "Primary programming languages",
+    "plannedLanguages": "Planned programming languages",
     "more": "More projects on GitHub",
-    "preview": "{name} website preview"
+    "preview": "{name} preview",
+    "masaratPreview": "The Masarat dashboard while data is loading",
+    "previous": "Previous project",
+    "next": "Next project"
   },
   "Period": {
     "present": "Present"
-  },
-  "Skills": {
-    "academic": "Academic study"
   },
   "Education": {
     "status": {
@@ -56,6 +66,8 @@
     }
   },
   "Contact": {
+    "heading": "Have a project in mind?",
+    "invitation": "Tell me what you’re building. I’d be glad to talk through how I can help.",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",

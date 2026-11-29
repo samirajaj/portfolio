@@ -28,23 +28,19 @@ type Project = {
   context: "freelance" | "team" | "institutional" | null;
   description: Localized;
   contribution?: Localized;
-  technologies: string[];
+  status: "planning" | null;
+  languages: string[];
   logo?: string;
   cover?: string;
   img: string | null;
   source: string | null;
   live: string | null;
-} & (
-  | { status: "planning"; plannedTechnologies: string[] }
-  | { status: null; plannedTechnologies: null }
-);
+};
 
 type Skill = {
   id: string;
   title: Localized;
-  description: Localized;
   technologies: string[];
-  academicTechnologies?: string[];
 };
 
 type Education = {

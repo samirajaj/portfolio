@@ -14,7 +14,7 @@ pnpm dev
 
 Open /en for English or /ar for Arabic. Arabic uses a right-to-left layout.
 The theme follows the visitor's system preference until they choose light or dark.
-Inter and Noto Sans Arabic are self-hosted through Fontsource.
+Inter is self-hosted through Fontsource, and IBM Plex Sans Arabic is served locally with Next.js.
 
 ## Verification
 

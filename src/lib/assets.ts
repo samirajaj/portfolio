@@ -2,9 +2,7 @@
 export const brandAssets = {
   wordmark: "/brand/logos/wordmark.svg",
   wordmarkDark: "/brand/logos/wordmark-dark.svg",
-  portrait: "/brand/logos/portrait.svg",
-  pattern: "/brand/pattern.svg",
-  heroBackgroundLight: "/brand/backgrounds/hero-background-light.webp",
+  portrait: "/images/profile/samir-ajaj.webp",
   openGraph: "/brand/social/og-image.png",
   avatar: "/brand/social/avatar.png",
   icon192: "/brand/icons/icon-192.png",
