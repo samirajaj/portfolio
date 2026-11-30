@@ -47,8 +47,8 @@
       "planning": "In planning"
     },
     "live": "Visit website",
-    "source": "Code on GitHub",
-    "projectSource": "Project on GitHub",
+    "source": "Code on",
+    "projectSource": "Project on",
     "builtWith": "Technologies",
     "languages": "Primary programming languages",
     "plannedLanguages": "Planned programming languages",
@@ -70,7 +70,7 @@
   },
   "Contact": {
     "heading": "Have a project in mind?",
-    "invitation": "Get in touch to discuss a project or collaboration.",
+    "invitation": "Whether you're looking to build a website or web application, or have an opportunity to collaborate, I'd love to hear from you.",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",

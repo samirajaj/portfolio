@@ -407,12 +407,15 @@ main > section[tabindex="-1"]:focus { outline: none; }
   display: grid;
   align-self: start;
   align-items: start;
-  border-block-end: 1px solid var(--border);
   padding-block-end: 0.8rem;
 }
 
 .project-details > div { grid-area: 1 / 1; }
 .project-details > div[data-selected="false"] { visibility: hidden; }
+
+@media (width < 64rem) {
+  .project-carousel:not(:last-child) .project-details { border-block-end: 1px solid var(--border); }
+}
 
 .project-description {
   font-size: 0.9375rem;

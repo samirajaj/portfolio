@@ -258,11 +258,13 @@ export default async function PortfolioPage({ params }: PageProps) {
               />
             ))}
           </div>
-          <Button variant="outline" className="min-h-11 justify-self-center gap-2 rounded-full px-4" asChild>
-            <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label={t("Work.moreLabel")}>
+          <div className="grid grid-cols-[minmax(0,1fr)_auto_minmax(0,1fr)] items-center gap-3 sm:gap-5">
+            <Separator />
+            <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label={t("Work.moreLabel")} className={`${textLink} inline-flex items-center gap-2 rounded-sm text-sm font-medium focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring`}>
               {t("Work.more")}<BrandIcon file={contactIcons.github} size={18} />
             </a>
-          </Button>
+            <Separator />
+          </div>
         </PortfolioSection>
 
         <PortfolioSection id="skills" title={t("Navigation.skills")} className="portfolio-skills">
@@ -462,9 +464,9 @@ function ProjectLinks({ project, name, t }: {
       {project.source && (
         <Button variant="link" className={textLink} asChild>
           <a href={project.source} target="_blank" rel="noopener noreferrer">
-            <BrandIcon file={contactIcons.github} size={16} inline />
             {t(project.status === "planning" ? "Work.projectSource" : "Work.source")}
-            <span className="sr-only"> – <bdi>{name}</bdi></span>
+            <BrandIcon file={contactIcons.github} size={16} />
+            <span className="sr-only"> GitHub – <bdi>{name}</bdi></span>
           </a>
         </Button>
       )}

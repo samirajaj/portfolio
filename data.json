@@ -24,10 +24,10 @@
     },
     "bio": {
       "en": [
-        "Samir Ajaj is a software developer with experience in web applications and enterprise systems."
+        "Software developer with experience in web applications and enterprise systems."
       ],
       "ar": [
-        "سمير عجاج، مطوّر برمجيات بخبرة في تطبيقات الويب والأنظمة المؤسسية."
+        "مطوّر برمجيات بخبرة في تطبيقات الويب والأنظمة المؤسسية."
       ]
     }
   },
@@ -41,7 +41,13 @@
       "description": "سمير عجاج، مطوّر برمجيات من دمشق. الخبرة المهنية في تطوير تطبيقات الويب والأنظمة المؤسسية، والمشاريع والمهارات التقنية."
     }
   },
-  "coreTechnologies": [".NET", "C#", "React", "Next.js", "TypeScript"],
+  "coreTechnologies": [
+    ".NET",
+    "C#",
+    "React",
+    "Next.js",
+    "TypeScript"
+  ],
   "experience": [
     {
       "id": "ministry-of-public-works-and-housing",
@@ -62,7 +68,13 @@
         "en": "Contributes to the modernization of existing software systems, the analysis of business requirements, and the development and deployment of applications for the ministry.",
         "ar": "المساهمة في تحديث الأنظمة البرمجية القائمة، وتحليل متطلبات العمل، وتطوير تطبيقات الوزارة ونشرها."
       },
-      "technologies": [".NET", "C#", "React", "TypeScript", "Docker"],
+      "technologies": [
+        ".NET",
+        "C#",
+        "React",
+        "TypeScript",
+        "Docker"
+      ],
       "media": {
         "logo": "/images/experience/syrian-emblem-gold.svg",
         "image": "/images/experience/ministry-building.webp",
@@ -91,7 +103,12 @@
         "en": "Contributed to developing the web application for DIGIT's management platform, working within the software development team.",
         "ar": "المساهمة في تطوير تطبيق الويب لمنصة DIGIT الإدارية، ضمن فريق التطوير البرمجي."
       },
-      "technologies": ["Next.js", "React", "TypeScript", "Tailwind CSS"],
+      "technologies": [
+        "Next.js",
+        "React",
+        "TypeScript",
+        "Tailwind CSS"
+      ],
       "media": {
         "logo": "/images/experience/digit-logo.png",
         "image": "/images/experience/digit-building.webp",
@@ -116,7 +133,9 @@
         "en": "A publishing house website presenting its publications and activities, with a content management system for editorial content.",
         "ar": "موقع إلكتروني للتعريف بالدار وإصداراتها ونشاطاتها، يتضمّن نظاماً لإدارة المحتوى."
       },
-      "languages": ["TypeScript"],
+      "languages": [
+        "TypeScript"
+      ],
       "cover": "/images/projects/dar-al-fajr.png",
       "img": null,
       "live": "https://landing.daralfajer.com",
@@ -139,7 +158,9 @@
         "en": "Contributed substantially to the development of its web application.",
         "ar": "مساهمة رئيسية في تطوير تطبيق الويب."
       },
-      "languages": ["TypeScript"],
+      "languages": [
+        "TypeScript"
+      ],
       "logo": "/images/experience/digit-logo.png",
       "cover": "/images/projects/digit-management-system.png",
       "img": null,
@@ -163,7 +184,10 @@
         "en": "Contributions included adapting the interfaces and preparing the application for deployment.",
         "ar": "شملت المساهمة تعريب المنصة القائمة وتهيئتها للاستخدام المؤسسي ونشرها."
       },
-      "languages": ["TypeScript", "Python"],
+      "languages": [
+        "TypeScript",
+        "Python"
+      ],
       "cover": "/images/projects/masarat.png",
       "img": null,
       "live": null,
@@ -182,7 +206,9 @@
         "en": "An open-source, self-hostable messaging project designed around temporary private chat rooms and private administrator-to-user conversations.",
         "ar": "مشروع مفتوح المصدر لمنصة مراسلة قابلة للاستضافة الذاتية، يهدف إلى إتاحة غرف محادثة خاصة ومؤقتة ومحادثات مباشرة بين المشرف والمستخدم."
       },
-      "languages": ["TypeScript"],
+      "languages": [
+        "TypeScript"
+      ],
       "img": null,
       "live": null,
       "source": "https://github.com/samirajaj/sirr"
@@ -200,7 +226,9 @@
         "en": "A tool for exploring GitHub developer profiles, comparing accounts, and analyzing repositories and their activity.",
         "ar": "أداة لاستكشاف حسابات المطوّرين على GitHub ومقارنتها، وتحليل المستودعات البرمجية ونشاطها."
       },
-      "languages": ["TypeScript"],
+      "languages": [
+        "TypeScript"
+      ],
       "img": "/images/projects/hubtopus.png",
       "live": "https://hubtopus.vercel.app",
       "source": "https://github.com/samirajaj/hubtopus"
@@ -218,7 +246,9 @@
         "en": "An online fashion store application with product catalogs, customer accounts, inventory, and order management.",
         "ar": "تطبيق لمتجر أزياء إلكتروني، يتيح تصفّح المنتجات وطلبها، مع أدوات لإدارة المخزون وحسابات العملاء والطلبات."
       },
-      "languages": ["C#"],
+      "languages": [
+        "C#"
+      ],
       "img": "/images/projects/velora.png",
       "live": "http://velora-website.runasp.net",
       "source": "https://github.com/samirajaj/velora"
@@ -231,7 +261,15 @@
         "en": "Frontend Development",
         "ar": "واجهات المستخدم"
       },
-      "technologies": ["React", "Next.js", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"]
+      "technologies": [
+        "React",
+        "Next.js",
+        "TypeScript",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "Tailwind CSS"
+      ]
     },
     {
       "id": "backend",
@@ -239,7 +277,15 @@
         "en": "Backend Development",
         "ar": "الخدمات البرمجية"
       },
-      "technologies": ["C#", ".NET", "ASP.NET Core MVC", "Python", "Django", "NestJS", "REST APIs"]
+      "technologies": [
+        "C#",
+        ".NET",
+        "ASP.NET Core MVC",
+        "Python",
+        "Django",
+        "NestJS",
+        "REST APIs"
+      ]
     },
     {
       "id": "databases",
@@ -247,7 +293,16 @@
         "en": "Databases",
         "ar": "قواعد البيانات"
       },
-      "technologies": ["SQL", "SQL Server", "PostgreSQL", "MongoDB", "SQLite", "Oracle Database", "EF Core", "ADO.NET"]
+      "technologies": [
+        "SQL",
+        "SQL Server",
+        "PostgreSQL",
+        "MongoDB",
+        "SQLite",
+        "Oracle Database",
+        "EF Core",
+        "ADO.NET"
+      ]
     },
     {
       "id": "system-design",
@@ -255,7 +310,10 @@
         "en": "System Design & Modernization",
         "ar": "تصميم الأنظمة وتحديثها"
       },
-      "technologies": ["Clean Architecture", "modular architecture"]
+      "technologies": [
+        "Clean Architecture",
+        "modular architecture"
+      ]
     },
     {
       "id": "testing",
@@ -263,7 +321,13 @@
         "en": "Testing & Collaboration",
         "ar": "الاختبار والعمل ضمن فريق"
       },
-      "technologies": ["Git", "GitHub", "Vitest", "React Testing Library", "xUnit"]
+      "technologies": [
+        "Git",
+        "GitHub",
+        "Vitest",
+        "React Testing Library",
+        "xUnit"
+      ]
     },
     {
       "id": "deployment",
@@ -271,7 +335,13 @@
         "en": "Application Deployment",
         "ar": "نشر التطبيقات"
       },
-      "technologies": ["Docker", "Linux", "Windows Server", "Nginx", "SSH"]
+      "technologies": [
+        "Docker",
+        "Linux",
+        "Windows Server",
+        "Nginx",
+        "SSH"
+      ]
     }
   ],
   "education": [
