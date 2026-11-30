@@ -117,7 +117,7 @@
         "ar": "موقع إلكتروني للتعريف بالدار وإصداراتها ونشاطاتها، يتضمّن نظاماً لإدارة المحتوى."
       },
       "languages": ["TypeScript"],
-      "cover": "/images/projects/dar-al-fajr.jpg",
+      "cover": "/images/projects/dar-al-fajr.png",
       "img": null,
       "live": "https://landing.daralfajer.com",
       "source": null
@@ -164,7 +164,7 @@
         "ar": "شملت المساهمة تعريب المنصة القائمة وتهيئتها للاستخدام المؤسسي ونشرها."
       },
       "languages": ["TypeScript", "Python"],
-      "cover": "/images/projects/masarat-dashboard.png",
+      "cover": "/images/projects/masarat.png",
       "img": null,
       "live": null,
       "source": null

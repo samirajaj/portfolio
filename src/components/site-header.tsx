@@ -3,7 +3,7 @@
 import { LanguagesIcon, MenuIcon, XIcon } from "lucide-react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 
 import { ThemeToggle } from "@/components/theme-toggle";
 import { Button } from "@/components/ui/button";
@@ -21,27 +21,40 @@ const sections = ["about", "experience", "work", "skills", "education", "contact
 const currentLink = "aria-[current=location]:text-brand aria-[current=location]:underline aria-[current=location]:underline-offset-8";
 type Section = (typeof sections)[number];
 
+function navigateToSection(target: HTMLElement) {
+  const hash = `#${target.id}`;
+  if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+  target.focus({ preventScroll: true });
+  target.scrollIntoView({ block: "start" });
+}
+
 export function SiteHeader({ name }: { name: string }) {
   const locale = useLocale();
   const t = useTranslations("Navigation");
   const direction = locale === "ar" ? "rtl" : "ltr";
   const oppositeLocale = locale === "ar" ? "en" : "ar";
-  const navigationTarget = useRef<Section | null>(null);
+  const navigationTarget = useRef<HTMLElement>(null);
   const headerRef = useRef<HTMLElement>(null);
   const [currentSection, setCurrentSection] = useState<Section>();
+  const [menuOpen, setMenuOpen] = useState(false);
 
   useEffect(() => {
+    const root = document.documentElement;
+    const header = headerRef.current;
+    const footer = document.querySelector("footer");
     let frame = 0;
+    let initialScrollFrame = 0;
+    let cancelled = false;
 
     function updateCurrentSection() {
       frame = 0;
-      const { scrollHeight, clientHeight } = document.documentElement;
+      const { scrollHeight, clientHeight } = root;
       if (window.scrollY + clientHeight >= scrollHeight - 2) {
         setCurrentSection("contact");
         return;
       }
 
-      const readingLine = (headerRef.current?.getBoundingClientRect().bottom ?? 0) + 24;
+      const readingLine = (header?.getBoundingClientRect().bottom ?? 0) + 2;
       const visibleSection = sections.findLast((section) => {
         const element = document.getElementById(section);
         return element && element.getBoundingClientRect().top <= readingLine;
@@ -53,15 +66,64 @@ export function SiteHeader({ name }: { name: string }) {
       if (!frame) frame = window.requestAnimationFrame(updateCurrentSection);
     }
 
-    scheduleUpdate();
+    function updateInsets() {
+      if (header) root.style.setProperty("--site-header-height", `${Math.ceil(header.getBoundingClientRect().height)}px`);
+      if (footer) root.style.setProperty("--site-footer-height", `${Math.floor(footer.getBoundingClientRect().height)}px`);
+      scheduleUpdate();
+    }
+
+    const observer = new ResizeObserver(updateInsets);
+    if (header) observer.observe(header);
+    if (footer) observer.observe(footer);
+    updateInsets();
+
+    const initialSection = sections.find((section) => window.location.hash === `#${section}`);
+    const [navigation] = performance.getEntriesByType("navigation") as PerformanceNavigationTiming[];
+    function alignInitialSection() {
+      void document.fonts.ready.then(() => {
+        if (cancelled) return;
+
+        initialScrollFrame = window.requestAnimationFrame(() => {
+          if (!initialSection || window.location.hash !== `#${initialSection}`) return;
+
+          updateInsets();
+          document.getElementById(initialSection)?.scrollIntoView({ block: "start", behavior: "instant" });
+        });
+      });
+    }
+
+    if (initialSection && navigation?.type === "navigate") {
+      if (document.readyState === "complete") alignInitialSection();
+      else window.addEventListener("load", alignInitialSection, { once: true });
+    }
+
     window.addEventListener("scroll", scheduleUpdate, { passive: true });
     window.addEventListener("resize", scheduleUpdate);
     return () => {
+      cancelled = true;
+      observer.disconnect();
+      window.cancelAnimationFrame(initialScrollFrame);
       window.cancelAnimationFrame(frame);
+      window.removeEventListener("load", alignInitialSection);
       window.removeEventListener("scroll", scheduleUpdate);
       window.removeEventListener("resize", scheduleUpdate);
     };
   }, []);
+
+  function followSection(event: MouseEvent<HTMLAnchorElement>, section: Section, fromMenu = false) {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const target = document.getElementById(section);
+    if (!target) return;
+
+    event.preventDefault();
+    if (fromMenu) {
+      navigationTarget.current = target;
+      setMenuOpen(false);
+    } else {
+      navigateToSection(target);
+    }
+  }
 
   const languageLink = (
     <a href={getPathname({ href: "/", locale: oppositeLocale })} hrefLang={oppositeLocale} aria-label={t("switchLanguageLabel")}>
@@ -83,7 +145,7 @@ export function SiteHeader({ name }: { name: string }) {
             {sections.map((section) => (
               <NavigationMenuItem key={section}>
                 <NavigationMenuLink asChild className={`min-h-11 justify-center px-2.5 whitespace-nowrap motion-reduce:transition-none xl:px-3.5 ${currentLink}`}>
-                  <a href={`#${section}`} aria-current={currentSection === section ? "location" : undefined}>{t(section)}</a>
+                  <a href={`#${section}`} aria-current={currentSection === section ? "location" : undefined} onClick={(event) => followSection(event, section)}>{t(section)}</a>
                 </NavigationMenuLink>
               </NavigationMenuItem>
             ))}
@@ -93,18 +155,19 @@ export function SiteHeader({ name }: { name: string }) {
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="ghost" className="hidden min-h-11 sm:inline-flex" asChild>{languageLink}</Button>
           <ThemeToggle />
-          <Sheet>
+          <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="size-11 lg:hidden" aria-label={t("openMenu")}>
                 <MenuIcon data-icon="inline-start" aria-hidden="true" />
               </Button>
             </SheetTrigger>
             <SheetContent side={locale === "ar" ? "left" : "right"} dir={direction} showCloseButton={false} className="overflow-y-auto" onCloseAutoFocus={(event) => {
-              if (navigationTarget.current) {
-                event.preventDefault();
-                document.getElementById(navigationTarget.current)?.focus({ preventScroll: true });
-                navigationTarget.current = null;
-              }
+              const target = navigationTarget.current;
+              if (!target) return;
+
+              event.preventDefault();
+              navigationTarget.current = null;
+              window.requestAnimationFrame(() => navigateToSection(target));
             }}>
               <SheetHeader className="gap-3">
                 <div className="flex items-center justify-between gap-3">
@@ -119,11 +182,9 @@ export function SiteHeader({ name }: { name: string }) {
               </SheetHeader>
               <nav aria-label={t("primary")} className="flex flex-col gap-2 px-4">
                 {sections.map((section) => (
-                  <SheetClose key={section} asChild>
-                    <Button variant="ghost" className={`h-auto min-h-12 justify-start py-3 ${currentLink}`} asChild>
-                      <a href={`#${section}`} aria-current={currentSection === section ? "location" : undefined} onClick={() => { navigationTarget.current = section; }}>{t(section)}</a>
-                    </Button>
-                  </SheetClose>
+                  <Button key={section} variant="ghost" className={`h-auto min-h-12 justify-start py-3 ${currentLink}`} asChild>
+                    <a href={`#${section}`} aria-current={currentSection === section ? "location" : undefined} onClick={(event) => followSection(event, section, true)}>{t(section)}</a>
+                  </Button>
                 ))}
               </nav>
               <SheetFooter>

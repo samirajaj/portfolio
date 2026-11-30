@@ -60,7 +60,7 @@ export default async function LocaleLayout({
     <html
       lang={locale}
       dir={locale === "ar" ? "rtl" : "ltr"}
-      className={cn("scroll-pt-[5.5rem] motion-safe:scroll-smooth", locale === "ar" && arabicFont.variable)}
+      className={cn("motion-safe:scroll-smooth", locale === "ar" && arabicFont.variable)}
       suppressHydrationWarning
     >
       <body className="font-sans text-base leading-7 antialiased rtl:leading-8">

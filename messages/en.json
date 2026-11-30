@@ -20,6 +20,8 @@
     "switchToDark": "Switch to dark mode"
   },
   "Hero": {
+    "workAction": "Explore projects",
+    "contactAction": "Get in touch",
     "portraitAlt": "Portrait of Samir Ajaj",
     "lifecycle": "Software development life cycle",
     "stages": {
@@ -50,11 +52,12 @@
     "builtWith": "Technologies",
     "languages": "Primary programming languages",
     "plannedLanguages": "Planned programming languages",
-    "more": "More projects on GitHub",
+    "more": "More projects on",
+    "moreLabel": "More projects on GitHub",
     "preview": "{name} preview",
-    "masaratPreview": "The Masarat dashboard while data is loading",
     "previous": "Previous project",
-    "next": "Next project"
+    "next": "Next project",
+    "selectProject": "Show {name}"
   },
   "Period": {
     "present": "Present"
@@ -67,7 +70,7 @@
   },
   "Contact": {
     "heading": "Have a project in mind?",
-    "invitation": "Tell me what you’re building. I’d be glad to talk through how I can help.",
+    "invitation": "Get in touch to discuss a project or collaboration.",
     "email": "Email",
     "github": "GitHub",
     "linkedin": "LinkedIn",

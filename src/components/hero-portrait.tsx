@@ -34,6 +34,7 @@ export async function HeroPortrait() {
         {stages.map(({ key, Icon }) => (
           <li key={key} className="hero-stage">
             <Icon aria-hidden="true" size={17} strokeWidth={1.65} />
+            <span className="hero-stage-node" aria-hidden="true" />
             <span className="sr-only">{t(`stages.${key}`)}</span>
           </li>
         ))}

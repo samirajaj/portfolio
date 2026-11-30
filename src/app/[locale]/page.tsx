@@ -8,6 +8,7 @@ import {
   ArrowDownIcon,
   ArrowRightIcon,
   ArrowUpIcon,
+  ArrowUpRightIcon,
   BlocksIcon,
   CloudUploadIcon,
   DatabaseIcon,
@@ -188,12 +189,12 @@ export default async function PortfolioPage({ params }: PageProps) {
               <p className="flex items-center gap-1.5 text-sm text-muted-foreground">
                 <MapPinIcon aria-hidden="true" size={15} />{profile.location[locale]}
               </p>
-              <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-                <Button size="lg" className="h-auto min-h-11 px-5 py-3" asChild>
-                  <a href="#work">{t("Navigation.work")}<ArrowDownIcon data-icon="inline-end" aria-hidden="true" /></a>
+              <div className="flex flex-wrap items-center gap-2.5">
+                <Button size="lg" className="hero-action h-auto min-h-11 gap-2 rounded-full px-4 py-3 sm:px-5" asChild>
+                  <a href="#work">{t("Hero.workAction")}<ArrowDownIcon data-icon="inline-end" aria-hidden="true" /></a>
                 </Button>
-                <Button variant="link" className={textLink} asChild>
-                  <a href="#contact">{t("Navigation.contact")}</a>
+                <Button size="lg" variant="outline" className="hero-action h-auto min-h-11 gap-2 rounded-full px-4 py-3 sm:px-5" asChild>
+                  <a href="#contact">{t("Hero.contactAction")}<ArrowUpRightIcon data-icon="inline-end" aria-hidden="true" className="rtl:-scale-x-100" /></a>
                 </Button>
               </div>
             </div>
@@ -237,27 +238,31 @@ export default async function PortfolioPage({ params }: PageProps) {
         </section>
 
         <PortfolioSection id="work" title={t("Navigation.work")} className="portfolio-work">
-          <div className="flex min-w-0 flex-col gap-12 sm:gap-16">
+          <div className="project-groups grid min-w-0 gap-y-12 lg:grid-cols-2 lg:gap-x-8 xl:gap-x-10">
             {(["professional", "personal"] as const).map((group) => (
-              <div key={group}>
-                <ProjectCarousel id={`work-${group}`} title={t(`Work.group.${group}`)} previous={t("Work.previous")} next={t("Work.next")}>
-                  {portfolio.project.filter((project) => project.group === group).map((project) => (
-                    <li key={project.id} className="min-w-0">
-                      <ProjectFeature project={project} locale={locale} t={t} />
-                    </li>
-                  ))}
-                </ProjectCarousel>
-                {group === "personal" && (
-                  <Button variant="link" className={`${textLink} mt-4`} asChild>
-                    <a href={socials.github} target="_blank" rel="noopener noreferrer">
-                      <BrandIcon file={contactIcons.github} size={16} inline />
-                      {t("Work.more")}<ExternalLinkIcon data-icon="inline-end" aria-hidden="true" />
-                    </a>
-                  </Button>
-                )}
-              </div>
+              <ProjectCarousel
+                key={group}
+                id={`work-${group}`}
+                title={t(`Work.group.${group}`)}
+                previous={t("Work.previous")}
+                next={t("Work.next")}
+                direction={locale === "ar" ? "rtl" : "ltr"}
+                vertical={group === "personal"}
+                slides={portfolio.project.filter((project) => project.group === group).map((project) => ({
+                  id: project.id,
+                  name: project.name[locale],
+                  label: t("Work.selectProject", { name: project.name[locale] }),
+                  cover: <ProjectCover project={project} locale={locale} t={t} />,
+                  details: <ProjectFeature project={project} locale={locale} t={t} />,
+                }))}
+              />
             ))}
           </div>
+          <Button variant="outline" className="min-h-11 justify-self-center gap-2 rounded-full px-4" asChild>
+            <a href={socials.github} target="_blank" rel="noopener noreferrer" aria-label={t("Work.moreLabel")}>
+              {t("Work.more")}<BrandIcon file={contactIcons.github} size={18} />
+            </a>
+          </Button>
         </PortfolioSection>
 
         <PortfolioSection id="skills" title={t("Navigation.skills")} className="portfolio-skills">
@@ -294,7 +299,9 @@ export default async function PortfolioPage({ params }: PageProps) {
               {portfolio.education.map(({ id, institution, school, field, period, img }) => (
                 <li key={id} className="education-stop">
                   <article className="flex items-start gap-3 sm:gap-4">
-                    <Image src={img} alt="" width={42} height={42} className="mt-1 size-10 shrink-0 object-contain" />
+                    <span className="mt-0.5 grid size-12 shrink-0 place-items-center rounded-md bg-logo p-1.5 sm:size-14">
+                      <Image src={img} alt="" width={44} height={44} className="size-full object-contain" />
+                    </span>
                     <div className="flex min-w-0 flex-col items-start gap-1">
                       <h3 className={entryTitle}>{institution[locale]}</h3>
                       <p className="text-base leading-6 text-muted-foreground">{field[locale]}</p>
@@ -350,8 +357,8 @@ function PortfolioSection({ id, title, split = false, className, children }: {
   return (
     <section id={id} tabIndex={-1} aria-labelledby={headingId} className={className}>
       <div className="site-container">
-        <Separator />
-        <div className={cn("grid items-start gap-7 py-14 sm:py-16 lg:py-20", split && "lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16")}>
+        {id === "work" && <Separator />}
+        <div className={cn("portfolio-section-body grid items-start gap-7 py-14 sm:py-16 lg:py-20", split && "lg:grid-cols-[13rem_minmax(0,1fr)] lg:gap-x-12 xl:gap-x-16")}>
           <SectionHeading id={headingId}>{title}</SectionHeading>
           {children}
         </div>
@@ -379,61 +386,59 @@ function FeatureImage({ src, alt, sizes }: { src: string; alt: string; sizes: st
   );
 }
 
-function ProjectFeature({ project, locale, t }: {
+function ProjectCover({ project, locale, t }: {
   project: Project;
   locale: Locale;
   t: Translate;
 }) {
   const image = project.cover ?? project.img;
+
+  return image ? (
+    <div className="project-cover">
+      <Image src={image} alt={t("Work.preview", { name: project.name[locale] })} fill sizes="(min-width: 1024px) 400px, 76vw" quality={90} className="object-cover" draggable={false} />
+    </div>
+  ) : (
+    <div className="project-cover project-cover-art" aria-hidden="true">
+      <MessagesSquareIcon size={46} strokeWidth={1.2} />
+    </div>
+  );
+}
+
+function ProjectFeature({ project, locale, t }: {
+  project: Project;
+  locale: Locale;
+  t: Translate;
+}) {
   const headingId = `project-${project.id}`;
   const name = project.name[locale];
-  const imageSizes = "(min-width: 1264px) 578px, (min-width: 768px) 44vw, 92vw";
 
   return (
     <article
       aria-labelledby={headingId}
-      className="project-feature"
+      className="flex min-w-0 flex-col items-start gap-2.5"
       data-project={project.id}
     >
-      {image && (
-        <div className="project-cover">
-          {project.id === "masarat" ? (
-            <div className="project-screenshot">
-              <Image src={image} alt={t("Work.masaratPreview")} width={1920} height={1200} sizes={imageSizes} quality={90} className="h-auto w-full" />
-            </div>
-          ) : (
-            <Image src={image} alt={t("Work.preview", { name })} fill sizes={imageSizes} quality={90} className="object-cover" />
-          )}
+      <div className="flex min-w-0 items-center gap-2.5">
+        {project.logo && <Image src={project.logo} alt="" width={36} height={36} className="size-9 shrink-0 object-contain" />}
+        <div className="flex min-w-0 flex-col items-start gap-0.5">
+          <h4 id={headingId} className="text-xl leading-snug font-semibold text-balance rtl:leading-relaxed">
+            <bdi>{name}</bdi>
+          </h4>
+          {project.context && <p className="text-sm leading-5 text-brand">{t(`Work.context.${project.context}`)}</p>}
+          {project.status && <Badge variant="secondary" className="h-auto">{t(`Work.status.${project.status}`)}</Badge>}
         </div>
-      )}
-      {!image && (
-        <div className="project-cover project-cover-art" aria-hidden="true">
-          <MessagesSquareIcon size={52} strokeWidth={1.2} />
-        </div>
-      )}
-      <div className="border-b pt-4 pb-5">
-        <div data-portfolio-reveal="project" className="flex min-w-0 flex-col items-start gap-3">
-          <div className="flex min-w-0 items-center gap-3">
-            {project.logo && <Image src={project.logo} alt="" width={44} height={44} className="size-11 shrink-0 object-contain" />}
-            <div className="flex min-w-0 flex-col items-start gap-1">
-              <h4 id={headingId} className="text-xl leading-snug font-semibold text-balance sm:text-2xl rtl:leading-relaxed">
-                <bdi>{name}</bdi>
-              </h4>
-              {project.context && <p className="text-sm text-brand">{t(`Work.context.${project.context}`)}</p>}
-              {project.status && <Badge variant="secondary" className="h-auto">{t(`Work.status.${project.status}`)}</Badge>}
-            </div>
+      </div>
+      <div className="project-description grid gap-1.5 text-muted-foreground">
+        <p>{project.description[locale]}</p>
+        {project.contribution && <p>{project.contribution[locale]}</p>}
+      </div>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-1">
+        <TechnologyList technologies={project.languages} label={t(project.status === "planning" ? "Work.plannedLanguages" : "Work.languages")} iconsOnly />
+        {(project.live || project.source) && (
+          <div className="-my-1 flex flex-wrap items-center gap-x-4">
+            <ProjectLinks project={project} name={name} t={t} />
           </div>
-          <div className="flex flex-col gap-2">
-            <p className={prose}>{project.description[locale]}</p>
-            {project.contribution && <p className={prose}>{project.contribution[locale]}</p>}
-          </div>
-          <TechnologyList technologies={project.languages} label={t(project.status === "planning" ? "Work.plannedLanguages" : "Work.languages")} iconsOnly />
-          {(project.live || project.source) && (
-            <div className="-my-1 flex flex-wrap items-center gap-x-5">
-              <ProjectLinks project={project} name={name} t={t} />
-            </div>
-          )}
-        </div>
+        )}
       </div>
     </article>
   );

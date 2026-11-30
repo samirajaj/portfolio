@@ -20,6 +20,8 @@
     "switchToDark": "التبديل إلى الوضع الداكن"
   },
   "Hero": {
+    "workAction": "تصفّح المشاريع",
+    "contactAction": "تواصل معي",
     "portraitAlt": "الصورة الشخصية لسمير عجاج",
     "lifecycle": "دورة حياة تطوير البرمجيات",
     "stages": {
@@ -50,11 +52,12 @@
     "builtWith": "التقنيات المستخدمة",
     "languages": "لغات البرمجة الأساسية",
     "plannedLanguages": "لغات البرمجة المخطّط لها",
-    "more": "مشاريع أخرى على GitHub",
+    "more": "مشاريع أخرى على",
+    "moreLabel": "مشاريع أخرى على GitHub",
     "preview": "معاينة {name}",
-    "masaratPreview": "لوحة معلومات مسارات أثناء تحميل البيانات",
     "previous": "المشروع السابق",
-    "next": "المشروع التالي"
+    "next": "المشروع التالي",
+    "selectProject": "عرض مشروع {name}"
   },
   "Period": {
     "present": "حتى الآن"
@@ -67,7 +70,7 @@
   },
   "Contact": {
     "heading": "لديك فكرة مشروع؟",
-    "invitation": "أخبرني بما تعمل عليه، ويسعدني أن نناقش كيف يمكنني مساعدتك.",
+    "invitation": "راسلني لنتحدث عن مشروعك أو فرصة تعاون.",
     "email": "البريد الإلكتروني",
     "github": "GitHub",
     "linkedin": "LinkedIn",
